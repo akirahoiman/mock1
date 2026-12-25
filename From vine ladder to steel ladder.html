@@ -1,0 +1,4050 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="bauhaus">
+  <title>懸崖村的巨變：從藤梯到鋼梯 · From Vine Ladder to Steel Ladder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+HK:wght@400;500;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Bauhaus-grounded GBA Harvest Moon Pastoral Palette */
+      --background: #f5f0e8;
+      --surface-container-low: #faf6ec;
+      --surface-container: #eae2cf;
+      --surface-container-high: #ddd2b8;
+
+      --on-surface: #1a1a1a;
+      --on-surface-variant: #4a453b;
+
+      --outline: #1a1a1a;
+      --outline-variant: #c8bfa8;
+      --shadow-color: #1a1a1a;
+
+      --primary: #2d6a3e;
+      --on-primary: #ffffff;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #d9412e;
+      --on-secondary: #ffffff;
+      --tertiary: #1e56b3;
+      --tertiary-container: #d9e8ff;
+      --on-tertiary-container: #123673;
+      --error: #c41e1e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #2d6a3e;
+      --data-2: #1e56b3;
+      --data-3: #d9412e;
+      --data-4: #9a7300;
+      --data-context: #a69d8b;
+
+      /* Semantic & focus */
+      --positive: #227a3b;
+      --positive-bg: #dff2e4;
+      --warning: #9a5d00;
+      --warning-bg: #fff3cc;
+      --error-bg: #fde2e2;
+      --focus: #1e56b3;
+
+      /* Scene & Mascot pixel tokens */
+      --sky-top: #79c2e6;
+      --sky-bottom: #d5effa;
+      --mountain-far: #6d8f75;
+      --mountain-near: #486e4d;
+      --cliff-rock: #8c6a4a;
+      --cliff-dark: #5e442c;
+      --vine-color: #7c5228;
+      --steel-color: #7f8fa6;
+      --sun-moon: #ffe047;
+      --cat-fur: #f5a642;
+      --cat-fur-shade: #d4801c;
+      --cat-belly: #fff3d6;
+      --cat-ear-inner: #f28b9c;
+      --cat-eye: #1a1a1a;
+      --pokeball-red: #e0322b;
+      --pokeball-white: #ffffff;
+
+      /* Fonts */
+      --font-pixel: 'Silkscreen', 'Noto Sans HK', monospace;
+      --font-headline: 'Space Grotesk', 'Noto Sans HK', sans-serif;
+      --font-body: 'Noto Sans HK', 'Space Grotesk', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans HK', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.5rem;
+
+      /* Effects */
+      --border-thick: 3px solid var(--outline);
+      --border-medium: 2px solid var(--outline);
+      --offset-shadow: 5px 5px 0 var(--shadow-color);
+      --offset-shadow-sm: 3px 3px 0 var(--shadow-color);
+      --rule-heavy: 4px solid var(--outline);
+
+      /* Type scale (Dashboard form) */
+      --display-size: clamp(1.55rem, 1.25rem + 1.15vw, 2.2rem);
+      --headline-size: clamp(1.15rem, 1.02rem + 0.45vw, 1.4rem);
+      --subhead-size: clamp(1rem, 0.94rem + 0.22vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html.night-mode {
+      color-scheme: dark;
+      --background: #141824;
+      --surface-container-low: #1e2436;
+      --surface-container: #272f45;
+      --surface-container-high: #323c57;
+
+      --on-surface: #f5f0e8;
+      --on-surface-variant: #c7c2b8;
+
+      --outline: #e8e0cf;
+      --outline-variant: #465068;
+      --shadow-color: #07090f;
+
+      --primary: #4fc26d;
+      --on-primary: #0f2415;
+      --primary-container: #ffcc00;
+      --on-primary-container: #1a1a1a;
+      --secondary: #ff6b5c;
+      --on-secondary: #1a1a1a;
+      --tertiary: #75aaff;
+      --tertiary-container: #223861;
+      --on-tertiary-container: #dceaff;
+      --error: #ff6b6b;
+      --on-error: #1a1a1a;
+
+      --positive: #52c471;
+      --positive-bg: #173621;
+      --warning: #f0b44c;
+      --warning-bg: #3b2d12;
+      --error-bg: #3d1818;
+      --focus: #ffcc00;
+
+      --sky-top: #0c1224;
+      --sky-bottom: #212e54;
+      --mountain-far: #243835;
+      --mountain-near: #182924;
+      --cliff-rock: #594330;
+      --cliff-dark: #38291d;
+      --sun-moon: #f5e6a8;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      background-color: var(--background);
+      color: var(--on-surface);
+      background-image:
+        linear-gradient(to right, var(--outline-variant) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--outline-variant) 1px, transparent 1px);
+      background-size: 24px 24px;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+      padding-bottom: var(--space-2xl);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* 16:9 Widescreen Dashboard Container */
+    .dashboard-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .dashboard-shell * { min-width: 0; }
+
+    /* Retro Pixel GBA Frame & Bauhaus Blocks */
+    .pixel-panel {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+      position: relative;
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+
+    .pixel-panel--accent-top {
+      border-top-width: 6px;
+    }
+
+    /* Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      border-top: 6px solid var(--primary);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-lg);
+    }
+
+    .masthead-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-pixel);
+      font-size: var(--label-size);
+      margin-bottom: var(--space-sm);
+    }
+
+    .masthead-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .masthead-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      font-family: var(--font-label);
+    }
+
+    .masthead-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .lang-bar {
+      display: inline-flex;
+      border: var(--border-thick);
+      background: var(--surface-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .lang-btn {
+      border: 0;
+      border-right: var(--border-medium);
+      background: transparent;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .lang-btn:last-child { border-right: 0; }
+    .lang-btn:hover { background: var(--surface-container-high); }
+    .lang-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .hud-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      min-height: 36px;
+    }
+    .hud-chip--save {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    /* Quick Jump Anchor Nav */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      background: var(--surface-container-low);
+      border: var(--border-medium);
+      box-shadow: var(--offset-shadow-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--on-surface);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-1px, -1px);
+    }
+
+    /* KPI Strip (Harvest Almanac Numbers) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-card--gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .kpi-card--gold .kpi-label { color: var(--on-primary-container); }
+    .kpi-value {
+      font-family: var(--font-pixel);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .kpi-card--gold .kpi-note { color: var(--on-primary-container); }
+
+    /* Main 16:9 Two-Column Workspace */
+    .workspace-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-heavy);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-pixel);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-thick);
+      border-radius: var(--rounded);
+      box-shadow: var(--offset-shadow-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translate(-1px, -1px);
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow-color);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn--danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .btn--sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* GBA RPG Timeline Diorama */
+    .rpg-stage-wrap {
+      border: var(--border-thick);
+      background: var(--sky-top);
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+    }
+
+    .rpg-svg {
+      display: block;
+      width: 100%;
+      height: 230px;
+      image-rendering: pixelated;
+    }
+
+    .rpg-chapter-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .chapter-btn {
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-xs);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-btn:hover { background: var(--surface-container-high); }
+    .chapter-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      box-shadow: var(--offset-shadow-sm);
+    }
+
+    .rpg-dialogue-box {
+      margin-top: var(--space-md);
+      border: var(--border-thick);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      min-height: 140px;
+    }
+
+    .rpg-portrait {
+      width: 76px;
+      height: 76px;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rpg-speaker {
+      font-family: var(--font-pixel);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .rpg-text {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.55;
+      min-height: 3.2em;
+    }
+
+    .rpg-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Interactive Article Reader & TTS Controls */
+    .tts-toolbar {
+      background: var(--surface-container);
+      border: var(--border-medium);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .pixel-input, .pixel-select, .pixel-textarea {
+      border: var(--border-medium);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+    .pixel-select { padding-right: var(--space-xl); }
+    .pixel-textarea { min-height: 92px; resize: vertical; }
+
+    .speed-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+    .speed-slider {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 32px;
+    }
+    .speed-badge {
+      font-family: var(--font-pixel);
+      font-size: var(--label-size);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+      padding: 2px var(--space-sm);
+      min-width: 54px;
+      text-align: center;
+    }
+
+    .tts-hint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: var(--border-medium);
+      font-size: 0.875rem;
+      margin-bottom: var(--space-md);
+    }
+
+    .reader-scroll {
+      max-height: 510px;
+      overflow-y: auto;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      scroll-behavior: smooth;
+    }
+
+    .para-card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      border-bottom: 1px dashed var(--outline-variant);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .para-card:last-child { border-bottom: 0; }
+    .para-card.is-highlighted {
+      background: var(--warning-bg);
+      outline: 3px solid var(--primary-container);
+    }
+    .para-card.is-speaking {
+      background: var(--positive-bg);
+      outline: 2px solid var(--primary);
+    }
+
+    .para-num {
+      font-family: var(--font-pixel);
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      border: var(--border-medium);
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .para-num:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .para-body {
+      margin: 0;
+      font-size: var(--body-size);
+      line-height: 1.75;
+      max-width: 68ch;
+    }
+
+    /* Interactive Words inside Article */
+    .word-token {
+      cursor: pointer;
+      border-radius: 2px;
+      padding: 0 1px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .word-token:hover, .word-token:focus-visible {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .word-token.has-gloss {
+      border-bottom: 2px dotted var(--tertiary);
+      font-weight: 500;
+    }
+    .word-token.is-spoken {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Bilingual Floating / Docked Word Inspector */
+    .word-inspector {
+      margin-top: var(--space-md);
+      border: var(--border-thick);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 56px;
+    }
+
+    /* Floating Hover Tooltip */
+    .bilingual-tooltip {
+      position: fixed;
+      z-index: 850;
+      pointer-events: none;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow-sm);
+      padding: var(--space-sm) var(--space-md);
+      max-width: 280px;
+      display: none;
+    }
+    .bilingual-tooltip.is-visible { display: block; }
+    .tooltip-en {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+    .tooltip-zh {
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .tooltip-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Quiz + Teacher Vault Row */
+    .assessment-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .quiz-gate {
+      background: var(--surface-container);
+      border: var(--border-thick);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: var(--border-thick);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-pixel);
+      font-size: 1rem;
+      min-height: 44px;
+    }
+    .timer-pill.is-urgent {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    .inline-msg {
+      padding: var(--space-sm) var(--space-md);
+      border: var(--border-medium);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+      display: none;
+    }
+    .inline-msg.is-visible { display: block; }
+    .inline-msg--error { background: var(--error-bg); color: var(--error); }
+    .inline-msg--success { background: var(--positive-bg); color: var(--positive); }
+    .inline-msg--info { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .q-card {
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .q-card.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .q-card.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-badge {
+      font-family: var(--font-pixel);
+      font-size: var(--label-size);
+      background: var(--surface-container-high);
+      border: var(--border-medium);
+      padding: 2px var(--space-sm);
+    }
+
+    .mc-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+    }
+
+    .mc-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mc-option:hover { background: var(--surface-container-high); }
+    .mc-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .q-feedback {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px dashed var(--outline-variant);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    /* Teacher Vault */
+    .vault-unlock-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+
+    .vault-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .vault-kpi-box {
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .vault-kpi-val {
+      font-family: var(--font-pixel);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .vault-chart-box {
+      border: var(--border-medium);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      min-height: 140px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) 48px;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .bar-track {
+      height: 18px;
+      background: var(--surface-container-low);
+      border: var(--border-medium);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .vault-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border-medium);
+      background: var(--surface-container-low);
+    }
+    .vault-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .vault-table th, .vault-table td {
+      padding: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: left;
+    }
+    .vault-table th {
+      background: var(--surface-container-high);
+      border-bottom: var(--border-thick);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+    }
+
+    .open-q-inspector {
+      margin-top: var(--space-md);
+      border: var(--border-thick);
+      background: var(--surface-container);
+      padding: var(--space-md);
+    }
+
+    /* ============================================================
+       FLOATING 3D / PIXEL CAT MASCOT ('妙脆角') + POKÉBALL SYSTEM
+       ============================================================ */
+    .mascot-dock {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .mascot-speech-modal {
+      max-width: 310px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-md);
+      display: none;
+      position: relative;
+      animation: popIn var(--dur-short) var(--ease-out);
+    }
+    .mascot-speech-modal.is-visible { display: block; }
+    .mascot-speech-title {
+      font-family: var(--font-pixel);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .mascot-speech-text {
+      margin: 0 0 var(--space-sm) 0;
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+
+    .mascot-stage-card {
+      background: var(--surface-container-low);
+      border: var(--border-thick);
+      box-shadow: var(--offset-shadow);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      user-select: none;
+      touch-action: none;
+    }
+
+    .mascot-namebar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: var(--border-medium);
+      padding: 2px var(--space-xs);
+      font-family: var(--font-pixel);
+      font-size: 0.6875rem;
+      font-weight: 700;
+    }
+
+    .cat-3d-viewport {
+      width: 112px;
+      height: 112px;
+      perspective: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      position: relative;
+    }
+    .cat-3d-viewport:active { cursor: grabbing; }
+
+    .cat-3d-cube {
+      width: 74px;
+      height: 74px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: rotateX(-10deg) rotateY(-18deg);
+      transition: transform 60ms linear;
+      animation: catBob 2.2s var(--ease-in-out) infinite;
+    }
+    .cat-3d-viewport:hover .cat-3d-cube {
+      filter: drop-shadow(0 0 6px var(--primary-container));
+    }
+
+    .cat-face {
+      position: absolute;
+      width: 74px;
+      height: 74px;
+      border: 3px solid var(--outline);
+      background: var(--cat-fur);
+      backface-visibility: visible;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cat-face--front  { transform: translateZ(37px); background: var(--cat-fur); }
+    .cat-face--back   { transform: rotateY(180deg) translateZ(37px); background: var(--cat-fur-shade); }
+    .cat-face--right  { transform: rotateY(90deg) translateZ(37px); background: var(--cat-fur-shade); }
+    .cat-face--left   { transform: rotateY(-90deg) translateZ(37px); background: var(--cat-fur-shade); }
+    .cat-face--top    { transform: rotateX(90deg) translateZ(37px); background: var(--cat-fur); }
+    .cat-face--bottom { transform: rotateX(-90deg) translateZ(37px); background: var(--cat-belly); }
+
+    .cat-ear {
+      position: absolute;
+      top: -16px;
+      width: 18px;
+      height: 18px;
+      background: var(--cat-fur);
+      border: 3px solid var(--outline);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .cat-ear--l { left: 4px; }
+    .cat-ear--r { right: 4px; }
+    .cat-3d-viewport:hover .cat-ear--l { transform: translateY(-3px) rotate(-6deg); }
+    .cat-3d-viewport:hover .cat-ear--r { transform: translateY(-3px) rotate(6deg); }
+
+    .cat-ear-inner {
+      width: 8px;
+      height: 8px;
+      background: var(--cat-ear-inner);
+      margin: 3px auto 0;
+    }
+
+    .cat-pixel-svg {
+      width: 66px;
+      height: 66px;
+      image-rendering: pixelated;
+    }
+
+    .cat-eye-blink {
+      animation: catBlink 4s infinite;
+      transform-origin: center;
+    }
+
+    /* Pokéball mode */
+    .pokeball-wrap {
+      width: 96px;
+      height: 96px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .pokeball-wrap.is-active { display: flex; }
+    .cat-3d-viewport.is-hidden { display: none; }
+
+    .pokeball-svg {
+      width: 72px;
+      height: 72px;
+      image-rendering: pixelated;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .pokeball-wrap:hover .pokeball-svg { transform: scale(1.08); }
+    .pokeball-wrap.is-rolling .pokeball-svg {
+      animation: pokeballRollBounce 1.4s var(--ease-in-out);
+    }
+
+    .mascot-btn-row {
+      display: flex;
+      gap: var(--space-xs);
+      width: 100%;
+      justify-content: center;
+    }
+    .mascot-mini-btn {
+      min-height: 36px;
+      min-width: 36px;
+      padding: 4px 8px;
+      border: var(--border-medium);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mascot-mini-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .mascot-hint {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      text-align: center;
+      max-width: 138px;
+      line-height: 1.3;
+    }
+
+    @keyframes catBob {
+      0%, 100% { margin-top: 0; }
+      50% { margin-top: -5px; }
+    }
+    @keyframes catBlink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.1); }
+    }
+    @keyframes pokeballRollBounce {
+      0% { transform: translateX(0) translateY(0) rotate(0deg); }
+      20% { transform: translateX(-14px) translateY(-16px) rotate(-140deg); }
+      45% { transform: translateX(12px) translateY(0) rotate(120deg); }
+      65% { transform: translateX(-8px) translateY(-12px) rotate(-90deg); }
+      85% { transform: translateX(5px) translateY(0) rotate(45deg); }
+      100% { transform: translateX(0) translateY(0) rotate(0deg); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Container Queries & Responsive Breakpoints */
+    .panel-container { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .rpg-dialogue-box { grid-template-columns: 1fr; }
+      .rpg-chapter-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 1024px) {
+      .workspace-row, .assessment-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .dashboard-shell { padding: var(--space-sm); }
+      .masthead { grid-template-columns: 1fr; }
+      .masthead-controls { align-items: flex-start; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .mascot-dock { right: 10px; bottom: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* 妙脆角：小尺寸、可拖曳、可關閉 */
+    .mascot-dock { max-width: calc(100vw - 16px); }
+    .mascot-stage-card { padding: 4px; }
+    .mascot-namebar { cursor: move; touch-action: none; }
+    .cat-3d-viewport { width: 72px; height: 72px; }
+    .cat-3d-cube { zoom: .65; }
+    .mascot-mini-btn { min-height: 30px; min-width: 30px; padding: 2px 5px; }
+    .mascot-hint { display: none; }
+    .mascot-dock.is-ball .mascot-stage-card { padding: 0; border: 0; background: none; box-shadow: none; }
+    .mascot-dock.is-ball .mascot-namebar, .mascot-dock.is-ball .mascot-btn-row { display: none; }
+    .pokeball-wrap { width: 40px; height: 40px; touch-action: none; }
+    .pokeball-svg { width: 36px; height: 36px; }
+    .dashboard-shell { padding-bottom: 72px; }
+    .mascot-login { display: flex; gap: 4px; width: 100%; }
+    .mascot-login input { width: 108px; flex: 1; min-height: 32px; font: inherit; font-size: 16px; padding: 2px 6px; border: var(--border-medium); background: var(--surface-container); color: var(--on-surface); }
+    .mascot-dock.is-ball .mascot-login { display: none; }
+    .cat-3d-viewport::after { content: ""; position: absolute; bottom: 0; width: 44px; height: 6px; border-radius: 50%; background: rgba(0,0,0,.22); }
+    /* 段落：首行縮排、左右對齊 */
+    .para-body, .rpg-text { text-align: justify; text-justify: inter-character; hyphens: auto; line-break: strict; }
+    .para-body:lang(en), .rpg-text:lang(en) { text-justify: inter-word; }
+    .para-body { text-indent: 2em; }
+    .para-body * { text-indent: 0; }
+    @media (max-width: 640px) {
+      .para-card { display: block; }
+      .para-body { margin-top: 8px; }
+    }
+    /* 時間軸放大浮視窗 */
+    #sec-rpg.is-zoomed { position: fixed; z-index: 1000; top: 2vh; bottom: 2vh; left: 50%; transform: translateX(-50%); width: min(1100px, 96vw); margin: 0; overflow-y: auto; box-shadow: 0 0 0 100vmax rgba(0,0,0,.75); }
+    #sec-rpg.is-zoomed .rpg-stage-wrap { flex: none; }
+    #sec-rpg.is-zoomed .rpg-svg { display: block; width: 100%; height: auto; max-height: 38vh; }
+    #sec-rpg.is-zoomed .rpg-text { font-size: clamp(1rem, 2.6vh, 1.6rem); line-height: 1.45; }
+    #sec-rpg.is-zoomed { padding-top: 10px; padding-bottom: 10px; }
+    #sec-rpg.is-zoomed .section-header, #sec-rpg.is-zoomed .rpg-chapter-tabs, #sec-rpg.is-zoomed .rpg-dialogue-box, #sec-rpg.is-zoomed .rpg-controls { margin-top: 6px; margin-bottom: 0; }
+    #sec-rpg.is-zoomed .rpg-dialogue-box { padding-top: 8px; padding-bottom: 8px; }
+    #sec-rpg.is-zoomed .chapter-btn { min-height: 34px; padding-top: 2px; padding-bottom: 2px; }
+    body.rpg-zoom-open { overflow: hidden; }
+    body.rpg-zoom-open .mascot-dock { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Bilingual Tooltip -->
+  <div id="bilingual-tooltip" class="bilingual-tooltip" role="tooltip" aria-hidden="true">
+    <div id="tt-en" class="tooltip-en"></div>
+    <div id="tt-zh" class="tooltip-zh"></div>
+    <div id="tt-sub" class="tooltip-sub"></div>
+  </div>
+
+  <main class="dashboard-shell">
+
+    <!-- 1. GBA Harvest Moon Masthead & Multi-Language Controls -->
+    <header class="masthead">
+      <div>
+        <div class="masthead-kicker">
+          <span aria-hidden="true">🌾</span>
+          <span id="ui-kicker">GBA 16-BIT HARVEST ALMANAC · 懸崖村教學儀表板</span>
+        </div>
+        <h1 id="ui-main-title" class="masthead-title">懸崖村的巨變：從藤梯到鋼梯 · From Vine Ladder to Steel Ladder</h1>
+        <p id="ui-subtitle" class="masthead-subtitle">
+          Atulie'er Village (阿土列爾村) · Liangshan Yi Autonomous Prefecture, Sichuan · Date: 2026-12-23
+        </p>
+      </div>
+
+      <div class="masthead-controls">
+        <div class="lang-bar" role="group" aria-label="Language switcher">
+          <button type="button" id="lang-en" class="lang-btn is-active" onclick="setLanguage('en')">EN</button>
+          <button type="button" id="lang-zh-hk" class="lang-btn" onclick="setLanguage('zh-HK')">繁體中文</button>
+          <button type="button" id="lang-zh-cn" class="lang-btn" onclick="setLanguage('zh-CN')">簡體中文</button>
+        </div>
+
+        <div class="hud-status-row">
+          <span id="ui-lighting-badge" class="hud-chip">☀️ DAY MODE</span>
+          <span id="ui-save-badge" class="hud-chip hud-chip--save">💾 AUTO-SAVED · 2026-12-23</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Navigation Bar -->
+    <nav class="quick-nav" aria-label="Dashboard Sections">
+      <a href="#sec-rpg" id="nav-rpg" class="nav-pill">🎮 1. RPG Timeline Story</a>
+      <a href="#sec-reader" id="nav-reader" class="nav-pill">📖 2. Article &amp; Local TTS</a>
+      <a href="#sec-quiz" id="nav-quiz" class="nav-pill">📝 3. 10-Q Quiz &amp; Open Qs</a>
+      <a href="#sec-vault" id="nav-vault" class="nav-pill">🔐 4. Teacher RESULT Vault</a>
+    </nav>
+
+    <!-- 2. Headline Almanac KPIs (Source-Grounded Figures) -->
+    <section class="kpi-grid" aria-label="Key Cliff Village Statistics">
+      <article class="kpi-card">
+        <span id="kpi1-lbl" class="kpi-label">TERRACE ELEVATION</span>
+        <span class="kpi-value">1,500m+</span>
+        <span id="kpi1-note" class="kpi-note">Above sea level; formerly a 2–3 hour vine climb</span>
+      </article>
+      <article class="kpi-card kpi-card--gold">
+        <span id="kpi2-lbl" class="kpi-label">2016 STEEL LADDER</span>
+        <span class="kpi-value">6,000+</span>
+        <span id="kpi2-note" class="kpi-note">Steel pipes · 1.5m wide · ¥1 million raised</span>
+      </article>
+      <article class="kpi-card">
+        <span id="kpi3-lbl" class="kpi-label">2019 TOURISM BOOM</span>
+        <span class="kpi-value">100,000</span>
+        <span id="kpi3-note" class="kpi-note">Visitors drawn by 4G, homestays &amp; short videos</span>
+      </article>
+      <article class="kpi-card">
+        <span id="kpi4-lbl" class="kpi-label">2020 RESETTLEMENT</span>
+        <span class="kpi-value">84</span>
+        <span id="kpi4-note" class="kpi-note">Impoverished households moved; 10+ agri-parks</span>
+      </article>
+    </section>
+
+    <!-- 3. Main 16:9 Workspace: RPG Timeline Story + Article Reader & TTS -->
+    <section class="workspace-row">
+
+      <!-- LEFT: GBA RPG Timeline Story -->
+      <article id="sec-rpg" class="pixel-panel pixel-panel--accent-top panel-container" style="border-top-color: var(--primary);">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span id="rpg-tag" class="section-tag">STAGE CHRONICLE</span>
+            <h2 id="rpg-heading" class="section-title">GBA RPG Timeline: Cliff Village's Journey</h2>
+          </div>
+          <button type="button" id="btn-rpg-auto" class="btn btn--sm btn--gold" onclick="toggleRpgAuto()">⏯ Auto Play</button>
+          <button type="button" id="btn-rpg-zoom" class="btn btn--sm" onclick="toggleRpgZoom()">🔍 Zoom In</button>
+        </div>
+
+        <div class="rpg-stage-wrap">
+          <svg id="rpg-scene-svg" class="rpg-svg" viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" aria-label="Pixel diorama of Cliff Village timeline">
+            <!-- Rendered dynamically by renderRpgScene() -->
+          </svg>
+        </div>
+
+        <div class="rpg-chapter-tabs" role="tablist" aria-label="Timeline Chapters">
+          <button type="button" id="chap-btn-0" class="chapter-btn is-active" onclick="selectRpgChapter(0)">1. Vine Ladder</button>
+          <button type="button" id="chap-btn-1" class="chapter-btn" onclick="selectRpgChapter(1)">2. Steel &amp; Farm</button>
+          <button type="button" id="chap-btn-2" class="chapter-btn" onclick="selectRpgChapter(2)">3. 4G &amp; Drones</button>
+          <button type="button" id="chap-btn-3" class="chapter-btn" onclick="selectRpgChapter(3)">4. Relocation</button>
+          <button type="button" id="chap-btn-4" class="chapter-btn" onclick="selectRpgChapter(4)">5</button>
+          <button type="button" id="chap-btn-5" class="chapter-btn" onclick="selectRpgChapter(5)">6</button>
+          <button type="button" id="chap-btn-6" class="chapter-btn" onclick="selectRpgChapter(6)">7</button>
+          <button type="button" id="chap-btn-7" class="chapter-btn" onclick="selectRpgChapter(7)">8</button>
+        </div>
+
+        <div class="rpg-dialogue-box">
+          <div class="rpg-portrait" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="2" width="8" height="2" fill="var(--outline)"/>
+              <rect x="3" y="4" width="10" height="2" fill="var(--cliff-rock)"/>
+              <rect x="4" y="6" width="8" height="5" fill="var(--cat-belly)"/>
+              <rect x="5" y="7" width="2" height="2" fill="var(--outline)"/>
+              <rect x="9" y="7" width="2" height="2" fill="var(--outline)"/>
+              <rect x="6" y="10" width="4" height="1" fill="var(--cliff-dark)"/>
+              <rect x="3" y="11" width="10" height="5" fill="var(--primary)"/>
+              <rect x="6" y="11" width="4" height="5" fill="var(--primary-container)"/>
+            </svg>
+          </div>
+          <div>
+            <div id="rpg-speaker" class="rpg-speaker">MOSE DATI · CHAPTER 1</div>
+            <p id="rpg-dialogue-text" class="rpg-text"></p>
+          </div>
+        </div>
+
+        <div class="rpg-controls">
+          <button type="button" id="btn-rpg-prev" class="btn btn--sm" onclick="stepRpgChapter(-1)">◀ Prev</button>
+          <span id="rpg-step-indicator" class="field-label">1 / 8</span>
+          <button type="button" id="btn-rpg-next" class="btn btn--sm btn--primary" onclick="stepRpgChapter(1)">Next ▶</button>
+        </div>
+      </article>
+
+      <!-- RIGHT: Interactive Article Reader & Local TTS Engine -->
+      <article id="sec-reader" class="pixel-panel pixel-panel--accent-top panel-container" style="border-top-color: var(--tertiary);">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span id="reader-tag" class="section-tag" style="background: var(--tertiary);">SOURCE TEXT &amp; AUDIO</span>
+            <h2 id="reader-heading" class="section-title">Interactive Article Reader &amp; Local TTS</h2>
+          </div>
+          <div style="display:flex; gap:var(--space-xs); flex-wrap:wrap;">
+            <button type="button" id="btn-tts-play" class="btn btn--sm btn--primary" onclick="speakFullArticle()">🔊 Read All</button>
+            <button type="button" id="btn-tts-stop" class="btn btn--sm" onclick="stopSpeech()">⏹ Stop</button>
+          </div>
+        </div>
+
+        <div class="tts-toolbar">
+          <div class="field-group">
+            <label for="tts-voice-select" id="lbl-tts-accent" class="field-label">VOICE ACCENT (NATIVE TTS)</label>
+            <select id="tts-voice-select" class="pixel-select" onchange="onVoiceRegionChange(this.value)">
+              <option value="en-US">US English (en-US)</option>
+              <option value="en-GB">UK English (en-GB)</option>
+              <option value="zh-HK">Chinese (zh-HK / CN)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="tts-speed-slider" id="lbl-tts-speed" class="field-label">READING SPEED (0.8x – 1.3x)</label>
+            <div class="speed-wrap">
+              <input id="tts-speed-slider" class="speed-slider" type="range" min="0.8" max="1.3" step="0.05" value="1.0" oninput="onSpeedSliderChange(this.value)">
+              <span id="tts-speed-val" class="speed-badge">1.00x</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tts-hint-bar">
+          <span id="reader-hint-text">💡 Hover/tap words for bilingual tooltips · Double-click any English word for pronunciation · Click ¶ to read paragraph</span>
+        </div>
+
+        <div id="article-reader" class="reader-scroll" tabindex="0" aria-label="Full article text">
+          <!-- Populated dynamically by renderArticle() -->
+        </div>
+
+        <div id="word-inspector" class="word-inspector">
+          <div id="inspector-content" style="font-size:0.875rem;">
+            <strong id="inspector-empty">Select or hover a highlighted word to inspect HK/SC translation, or double-click any English word to hear it.</strong>
+          </div>
+          <button type="button" id="btn-speak-selected" class="btn btn--sm" onclick="speakInspectedWord()" disabled>🔊 Pronounce</button>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- 4. Bottom Row: 10-Question Assessment + Teacher RESULT Data Vault -->
+    <section class="assessment-grid">
+
+      <!-- LEFT: Student Quiz (10 Qs + 2 Open Qs) -->
+      <article id="sec-quiz" class="pixel-panel pixel-panel--accent-top panel-container" style="border-top-color: var(--secondary);">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span id="quiz-tag" class="section-tag" style="background: var(--secondary);">15-MIN ASSESSMENT</span>
+            <h2 id="quiz-heading" class="section-title">Comprehension Quiz &amp; Open Reflection</h2>
+          </div>
+          <div id="quiz-timer" class="timer-pill" aria-live="polite">⏱ 15:00</div>
+        </div>
+
+        <!-- Student Gate -->
+        <div class="quiz-gate">
+          <div class="field-group">
+            <label for="input-student-id" id="lbl-student-id" class="field-label">STUDENT ID (1 SUBMISSION PER ID)</label>
+            <input id="input-student-id" class="pixel-input" type="text" placeholder="例如 01（限數字）" inputmode="numeric" oninput="syncStudentId(this)">
+          </div>
+          <div class="field-group">
+            <label for="input-quiz-pw" id="lbl-quiz-pw" class="field-label">QUIZ PASSWORD</label>
+            <input id="input-quiz-pw" class="pixel-input" type="password" oninput="onStudentFieldChange()">
+          </div>
+          <div style="display:flex; gap:var(--space-xs);">
+            <button type="button" id="btn-unlock-quiz" class="btn btn--gold" onclick="unlockQuiz()">🔓 Start / Unlock</button>
+          </div>
+        </div>
+
+        <div id="quiz-inline-msg" class="inline-msg" role="status"></div>
+
+        <!-- Quiz Body -->
+        <div id="quiz-questions-container" class="question-list">
+          <!-- Populated dynamically by renderQuiz() -->
+        </div>
+
+        <div id="quiz-submit-bar" style="margin-top:var(--space-lg); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+          <span id="quiz-progress-note" class="field-label">Answered: 0 / 10 MC+Blank · 0 / 2 Open</span>
+          <button type="button" id="btn-submit-quiz" class="btn btn--primary" onclick="submitQuiz()">✅ Submit Quiz</button>
+        </div>
+      </article>
+
+      <!-- RIGHT: Teacher RESULT Data Vault -->
+      <aside id="sec-vault" class="pixel-panel pixel-panel--accent-top panel-container" style="border-top-color: var(--outline);">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span id="vault-tag" class="section-tag" style="background: var(--outline); color: var(--background);">TEACHER VAULT</span>
+            <h2 id="vault-heading" class="section-title">Class Analytics &amp; RESULT Vault</h2>
+          </div>
+          <button type="button" id="btn-vault-lock" class="btn btn--sm" onclick="lockVault()" style="display:none;">🔒 Lock</button>
+        </div>
+
+        <div id="vault-gate-box">
+          <p id="vault-gate-desc" style="margin-top:0; font-size:0.9375rem; color:var(--on-surface-variant);">
+            Enter the teacher password to view class scores, inspect open-ended answers, sort results, and export CSV (2026-12-23).
+          </p>
+          <div class="vault-unlock-row">
+            <div class="field-group">
+              <label for="input-vault-pw" id="lbl-vault-pw" class="field-label">TEACHER PASSWORD</label>
+              <input id="input-vault-pw" class="pixel-input" type="password">
+            </div>
+            <button type="button" id="btn-unlock-vault" class="btn btn--primary" onclick="unlockVault()">🔓 Unlock Vault</button>
+          </div>
+          <div id="vault-inline-msg" class="inline-msg" role="status"></div>
+        </div>
+
+        <div id="vault-content-box" style="display:none;">
+            <p>🔑 今日測驗密碼 / Today’s code：<strong id="today-code"></strong></p>
+          <div class="vault-kpis">
+            <div class="vault-kpi-box">
+              <div id="vkpi1-lbl" class="field-label">SUBMISSIONS</div>
+              <div id="vkpi1-val" class="vault-kpi-val">0</div>
+            </div>
+            <div class="vault-kpi-box">
+              <div id="vkpi2-lbl" class="field-label">AVG SCORE</div>
+              <div id="vkpi2-val" class="vault-kpi-val">0%</div>
+            </div>
+            <div class="vault-kpi-box">
+              <div id="vkpi3-lbl" class="field-label">AVG TIME</div>
+              <div id="vkpi3-val" class="vault-kpi-val">0m 0s</div>
+            </div>
+            <div class="vault-kpi-box">
+              <div id="vkpi4-lbl" class="field-label">TOP SCORE</div>
+              <div id="vkpi4-val" class="vault-kpi-val">0%</div>
+            </div>
+          </div>
+
+          <div class="vault-chart-box">
+            <div id="vault-chart-title" class="field-label" style="margin-bottom:var(--space-sm);">SCORE DISTRIBUTION BY STUDENT</div>
+            <div id="vault-chart-bars"></div>
+          </div>
+
+          <div class="vault-controls">
+            <button type="button" id="sort-id-btn" class="btn btn--sm" onclick="setVaultSort('id')">⇅ Student ID</button>
+            <button type="button" id="sort-score-btn" class="btn btn--sm" onclick="setVaultSort('score')">⇅ Score %</button>
+            <button type="button" id="sort-speed-btn" class="btn btn--sm" onclick="setVaultSort('speed')">⇅ Speed</button>
+            <button type="button" id="btn-export-csv" class="btn btn--sm btn--gold" onclick="exportVaultCsv()">📥 Export CSV</button>
+            <button type="button" class="btn btn--sm" onclick="backupRecords()"><span id="lbl-backup">💾 備份紀錄</span></button>
+            <button type="button" class="btn btn--sm" onclick="document.getElementById('input-import').click()"><span id="lbl-import">📂 匯入備份</span></button>
+            <input type="file" id="input-import" accept=".json" hidden onchange="importRecords(this)">
+            <button type="button" id="btn-clear-vault" class="btn btn--sm btn--danger" onclick="clearVaultData(this)">🗑 Reset Data</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="vault-table">
+              <thead>
+                <tr>
+                  <th id="th-id">ID</th>
+                  <th id="th-score">Score</th>
+                  <th id="th-time">Time</th>
+                  <th id="th-date">提交時間 (時:分:秒)</th>
+                  <th id="th-action">Open Qs</th>
+                </tr>
+              </thead>
+              <tbody id="vault-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="open-q-inspector" class="open-q-inspector" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <strong id="inspector-student-title">Student Open Responses</strong>
+              <button type="button" class="btn btn--sm" onclick="closeOpenQInspector()">✕</button>
+            </div>
+            <div id="inspector-open-body" style="font-size:0.875rem; display:grid; gap:var(--space-sm);"></div>
+          </div>
+        </div>
+      </aside>
+
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FLOATING 3D / PIXEL CAT MASCOT ('妙脆角')
+       ============================================================ -->
+  <div class="mascot-dock" aria-label="Interactive 3D Pixel Cat Mascot 妙脆角">
+    <!-- Celebratory Submission Speech Modal -->
+    <div id="mascot-speech-modal" class="mascot-speech-modal" role="dialog" aria-live="assertive">
+      <div id="mascot-speech-title" class="mascot-speech-title">🐱 妙脆角 MASCOT</div>
+      <p id="mascot-speech-text" class="mascot-speech-text"></p>
+      <button type="button" id="btn-close-speech" class="btn btn--sm btn--gold" onclick="closeMascotSpeech()">OK / 知道了</button>
+    </div>
+
+    <div class="mascot-stage-card">
+      <div class="mascot-namebar">
+        <span>🐱 妙脆角</span>
+        <span id="mascot-mode-pill">DAY</span>
+      </div>
+
+      <!-- 3D Pixel Cat Viewport (Drag 360° + Click for Day/Night) -->
+      <div id="cat-3d-viewport" class="cat-3d-viewport" tabindex="0" role="button" aria-label="Drag 360 degrees to rotate 妙脆角, or click to toggle Day/Night mode">
+        <div id="cat-3d-cube" class="cat-3d-cube">
+          <div class="cat-face cat-face--front">
+            <div class="cat-ear cat-ear--l"><div class="cat-ear-inner"></div></div>
+            <div class="cat-ear cat-ear--r"><div class="cat-ear-inner"></div></div>
+            <svg class="cat-pixel-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Forehead stripes -->
+              <rect x="6" y="1" width="1" height="2" fill="var(--cat-fur-shade)"/>
+              <rect x="9" y="1" width="1" height="2" fill="var(--cat-fur-shade)"/>
+              <rect x="7" y="1" width="2" height="3" fill="var(--cat-fur-shade)"/>
+              <!-- Eyes (blinking) -->
+              <g class="cat-eye-blink">
+                <rect x="3" y="5" width="3" height="3" fill="var(--cat-eye)"/>
+                <rect x="4" y="5" width="1" height="1" fill="var(--pokeball-white)"/>
+                <rect x="10" y="5" width="3" height="3" fill="var(--cat-eye)"/>
+                <rect x="11" y="5" width="1" height="1" fill="var(--pokeball-white)"/>
+              </g>
+              <!-- Cheeks -->
+              <rect x="2" y="8" width="2" height="1" fill="var(--cat-ear-inner)"/>
+              <rect x="12" y="8" width="2" height="1" fill="var(--cat-ear-inner)"/>
+              <!-- Muzzle / Belly patch -->
+              <rect x="5" y="8" width="6" height="5" fill="var(--cat-belly)"/>
+              <!-- Nose & Smile -->
+              <rect x="7" y="8" width="2" height="1" fill="var(--cat-ear-inner)"/>
+              <rect x="6" y="10" width="1" height="1" fill="var(--cat-eye)"/>
+              <rect x="9" y="10" width="1" height="1" fill="var(--cat-eye)"/>
+              <rect x="7" y="11" width="2" height="1" fill="var(--cat-eye)"/>
+              <!-- Whiskers -->
+              <rect x="0" y="7" width="2" height="1" fill="var(--cat-eye)"/>
+              <rect x="0" y="9" width="2" height="1" fill="var(--cat-eye)"/>
+              <rect x="14" y="7" width="2" height="1" fill="var(--cat-eye)"/>
+              <rect x="14" y="9" width="2" height="1" fill="var(--cat-eye)"/>
+              <!-- Golden Collar Bell -->
+              <rect x="4" y="13" width="8" height="2" fill="var(--secondary)"/>
+              <rect x="7" y="14" width="2" height="2" fill="var(--primary-container)"/>
+            </svg>
+          </div>
+          <div class="cat-face cat-face--back">
+            <svg class="cat-pixel-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="5" y="3" width="6" height="2" fill="var(--cat-fur)"/>
+              <rect x="6" y="7" width="4" height="2" fill="var(--cat-fur)"/>
+              <rect x="7" y="10" width="2" height="5" fill="var(--cat-belly)"/>
+            </svg>
+          </div>
+          <div class="cat-face cat-face--right">
+            <svg class="cat-pixel-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="4" width="10" height="2" fill="var(--cat-fur)"/>
+              <rect x="3" y="8" width="10" height="2" fill="var(--cat-fur)"/>
+              <rect x="6" y="12" width="4" height="2" fill="var(--secondary)"/>
+            </svg>
+          </div>
+          <div class="cat-face cat-face--left">
+            <svg class="cat-pixel-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="4" width="10" height="2" fill="var(--cat-fur)"/>
+              <rect x="3" y="8" width="10" height="2" fill="var(--cat-fur)"/>
+              <rect x="6" y="12" width="4" height="2" fill="var(--secondary)"/>
+            </svg>
+          </div>
+          <div class="cat-face cat-face--top"></div>
+          <div class="cat-face cat-face--bottom"></div>
+        </div>
+      </div>
+
+      <!-- Pokéball Mode View -->
+      <div id="pokeball-wrap" class="pokeball-wrap" tabindex="0" role="button" aria-label="Click Pokéball to re-summon 妙脆角">
+        <svg class="pokeball-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="1" width="8" height="2" fill="var(--outline)"/>
+          <rect x="2" y="3" width="2" height="2" fill="var(--outline)"/>
+          <rect x="12" y="3" width="2" height="2" fill="var(--outline)"/>
+          <rect x="1" y="5" width="1" height="6" fill="var(--outline)"/>
+          <rect x="14" y="5" width="1" height="6" fill="var(--outline)"/>
+          <rect x="2" y="11" width="2" height="2" fill="var(--outline)"/>
+          <rect x="12" y="11" width="2" height="2" fill="var(--outline)"/>
+          <rect x="4" y="13" width="8" height="2" fill="var(--outline)"/>
+          <!-- Red top half -->
+          <rect x="4" y="3" width="8" height="4" fill="var(--pokeball-red)"/>
+          <rect x="2" y="5" width="2" height="2" fill="var(--pokeball-red)"/>
+          <rect x="12" y="5" width="2" height="2" fill="var(--pokeball-red)"/>
+          <rect x="5" y="4" width="2" height="1" fill="var(--pokeball-white)"/>
+          <!-- Middle band -->
+          <rect x="2" y="7" width="12" height="2" fill="var(--outline)"/>
+          <!-- White bottom half -->
+          <rect x="2" y="9" width="12" height="2" fill="var(--pokeball-white)"/>
+          <rect x="4" y="11" width="8" height="2" fill="var(--pokeball-white)"/>
+          <!-- Center button -->
+          <rect x="6" y="6" width="4" height="4" fill="var(--outline)"/>
+          <rect x="7" y="7" width="2" height="2" fill="var(--pokeball-white)"/>
+        </svg>
+      </div>
+
+      <div class="mascot-login">
+        <input id="mascot-student-id" type="text" inputmode="numeric" autocomplete="off" placeholder="輸入數字學號" aria-label="數字學號" oninput="syncStudentId(this)" onkeydown="if (event.key === 'Enter') mascotLogin()">
+        <button type="button" class="mascot-mini-btn" onclick="mascotLogin()">登入</button>
+      </div>
+
+      <div class="mascot-btn-row">
+        <button type="button" id="btn-toggle-night" class="mascot-mini-btn" onclick="toggleDayNight()" title="Toggle Day / Night Mode">🌙/☀️</button>
+        <button type="button" id="btn-spin-cat" class="mascot-mini-btn" onclick="spinCat360()" title="Spin 360°">🔄 360°</button>
+        <button type="button" id="btn-pokeball" class="mascot-mini-btn" onclick="storeInPokeball()" title="Store in Pokéball">🔴 Ball</button>
+      </div>
+
+      <div id="mascot-hint" class="mascot-hint">Drag 360° · Click: Day/Night</div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       1. SOURCE DATA: 11 PARAGRAPHS, GLOSSARY, RPG TIMELINE, QUIZ
+       ============================================================ */
+    var TODAY_DATE = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+
+    var ARTICLE_PARAGRAPHS = [
+      {
+        id: 1,
+        text: `On the morning of May 13, 2020, 51-year-old Mose Dati arose earlier than usual. The sunlight gently slanted into the small courtyard perched on a mid-mountain terrace that soars more than 1,500 meters above sea level. With a sense of bittersweet farewell, he tidied the ashes from the firepit, swept the courtyard floor, and closed the gate. He paused a moment, taking one last look at his old, familiar house, then turned and strode forward. Today, he and his wife would descend the mountain, starting a new chapter that would bring fresh hope and endless possibilities.`
+      },
+      {
+        id: 2,
+        text: `West of the fertile plains of Sichuan lie high mountains, where some of the most impoverished villages are nestled in Liangshan Yi Autonomous Prefecture. Mose Dati's home is in Atulie'er, one such village. More widely known as "Cliff Village," it gets its name from the "Sky Ladder" made of vines and wooden sticks. In the past, the villagers had to climb this ladder for two to three hours to get up and down from the mountain. Despite the constant risk to their lives, it was an unavoidable choice.`
+      },
+      {
+        id: 3,
+        text: `Poverty has long cast a shadow over this mountainous region, with the vine ladder standing in the way of a better life for the villagers. However, ever since 2016, life in "Cliff Village" has undergone a transformation thanks to an unprecedented anti-poverty initiative in China.`
+      },
+      {
+        id: 4,
+        text: `In 2016, the local government raised one million yuan to build a 1.5-meter-wide steel ladder made of over 6,000 steel pipes. The upgraded ladder made it easier and safer for the villagers to climb up and down the mountain. The goat farming cooperative, which raised over 400 goats and more than 80 sheep, no longer needed to worry about sales thanks to the improved access to the village. The navel orange trees planted in 2016 began to provide a significant source of income for the villagers in 2019. In the several acres of greenhouses, the villagers began to cultivate the profitable herb sanqi using drip irrigation technology. This boosted their income greatly.`
+      },
+      {
+        id: 5,
+        text: `With the construction of the steel ladder, a base station was also set up, bringing 4G network to the village. The villagers no longer had to "climb to the top of the mountain to find a signal." Drones were used to deliver essential medicines to the clinic within five minutes, addressing the previous lack of basic supplies, and became a lifeline for the villagers. The village also established a preschool, enabling children to receive free preschool education without having to make the trek down the mountain.`
+      },
+      {
+        id: 6,
+        text: `With the help of the Internet, some villagers even became Internet celebrities, with their micro-videos racking up millions of views. "Cliff Village" has also gained increasing fame, attracting nearly 100,000 tourists in 2019. As more tourists arrived, many villagers started running small stores and home stays. These small businesses significantly increased the villagers' income, becoming their primary source of revenue.`
+      },
+      {
+        id: 7,
+        text: `While some villagers had seen their lives improve, 84 households were still registered as living in poverty in 2019. It was recognized that lifting all the residents in "Cliff Village" out of poverty would require an unbearably high cost to further improve infrastructure, including transportation, communication, and electricity. After careful consideration, the local government decided that it might be best to relocate these impoverished households to apartments specifically built for them in the county and help them settle and rebuild their lives there.`
+      },
+      {
+        id: 8,
+        text: `When these impoverished households move, their cliff houses can be repurposed for tourism, and a large amount of land also becomes available, allowing those who remain to have more per capita land for use. While developing this tourism, they can also engage in larger-scale farming and breeding to further generate their income streams.`
+      },
+      {
+        id: 9,
+        text: `It was under such circumstances that Mose Dati and other impoverished villagers packed up and moved away from the mountain. Along the way, they carried only simple belongings, just bedding and clothes, as they had been assured that everything would be provided in their new home. More than 10 modern agricultural industrial parks have been developed near these resettlement areas to offer local job opportunities to those relocated. The local government continues to provide skills training, labor export services, and subsidies to help them quickly adapt to their new urban lives.`
+      },
+      {
+        id: 10,
+        text: `From the vine ladder to the steel ladder, and now to stairways, the local government will continue to pool resources by combining housing construction with urbanization, rural tourism, and educational balance. This ensures that both the remaining villagers and the relocated residents can move toward prosperity.`
+      },
+      {
+        id: 11,
+        text: `The path of "Cliff Village" continues to broaden, mirroring the sweeping changes that resonate across China's rural landscape. These villages, each with their own tale to tell, contribute to a harmonious chorus, hailing China's remarkable transformation and unwavering dedication not only to eradicating poverty, but also to fostering sustainable growth, revitalizing rural areas, and ensuring that the sweetest fruits of progress are enjoyed by all its people.`
+      }
+    ];
+
+    // 一般單字的解釋（不加虛線底線）
+    var EXTRA_WORDS = {"a":{"hk":"一個","sc":"一个","pos":""},"about":{"hk":"大約；關於","sc":"大约；关于","pos":""},"above":{"hk":"在…之上","sc":"在…之上","pos":""},"access":{"hk":"使用途徑","sc":"使用途径","pos":""},"acres":{"hk":"英畝","sc":"英亩","pos":""},"across":{"hk":"遍及；橫越","sc":"遍及；横越","pos":""},"addressing":{"hk":"處理","sc":"处理","pos":""},"after":{"hk":"之後","sc":"之后","pos":""},"agricultural":{"hk":"農業的","sc":"农业的","pos":""},"all":{"hk":"全部","sc":"全部","pos":""},"allowing":{"hk":"讓","sc":"让","pos":""},"along":{"hk":"沿着","sc":"沿着","pos":""},"also":{"hk":"也","sc":"也","pos":""},"amount":{"hk":"數量","sc":"数量","pos":""},"an":{"hk":"一個","sc":"一个","pos":""},"and":{"hk":"和","sc":"和","pos":""},"anti":{"hk":"反；防","sc":"反；防","pos":""},"are":{"hk":"是","sc":"是","pos":""},"areas":{"hk":"地區","sc":"地区","pos":""},"arose":{"hk":"起床","sc":"起床","pos":""},"arrived":{"hk":"到達","sc":"到达","pos":""},"as":{"hk":"作為；當…時","sc":"作为；当…时","pos":""},"assured":{"hk":"確保","sc":"确保","pos":""},"at":{"hk":"在","sc":"在","pos":""},"attracting":{"hk":"吸引","sc":"吸引","pos":""},"atulieer":{"hk":"阿土列爾（村名）","sc":"阿土列尔（村名）","pos":""},"available":{"hk":"可用的","sc":"可用的","pos":""},"away":{"hk":"離開","sc":"离开","pos":""},"balance":{"hk":"平衡；兼顧","sc":"平衡；兼顾","pos":""},"base":{"hk":"基地","sc":"基地","pos":""},"basic":{"hk":"基本的","sc":"基本的","pos":""},"be":{"hk":"是","sc":"是","pos":""},"became":{"hk":"成為了","sc":"成为了","pos":""},"becomes":{"hk":"成為","sc":"成为","pos":""},"becoming":{"hk":"逐漸成為","sc":"逐渐成为","pos":""},"been":{"hk":"曾經是","sc":"曾经是","pos":""},"began":{"hk":"開始了","sc":"开始了","pos":""},"best":{"hk":"最好的","sc":"最好的","pos":""},"better":{"hk":"更好的","sc":"更好的","pos":""},"boosted":{"hk":"促進了","sc":"促进了","pos":""},"both":{"hk":"兩者","sc":"两者","pos":""},"bring":{"hk":"帶來","sc":"带来","pos":""},"bringing":{"hk":"帶來","sc":"带来","pos":""},"broaden":{"hk":"擴闊","sc":"拓宽","pos":""},"build":{"hk":"建造","sc":"建造","pos":""},"built":{"hk":"建成","sc":"建成","pos":""},"businesses":{"hk":"企業；生意","sc":"企业；生意","pos":""},"but":{"hk":"但是","sc":"但是","pos":""},"by":{"hk":"由；藉着","sc":"由；通过","pos":""},"can":{"hk":"能夠","sc":"能够","pos":""},"careful":{"hk":"仔細的","sc":"仔细的","pos":""},"carried":{"hk":"攜帶","sc":"携带","pos":""},"cast":{"hk":"投下（目光、影子）","sc":"投下（目光、影子）","pos":""},"changes":{"hk":"改變","sc":"改变","pos":""},"chapter":{"hk":"篇章","sc":"篇章","pos":""},"children":{"hk":"孩子們","sc":"孩子们","pos":""},"china":{"hk":"中國","sc":"中国","pos":""},"chinas":{"hk":"中國的","sc":"中国的","pos":""},"choice":{"hk":"選擇","sc":"选择","pos":""},"chorus":{"hk":"齊聲；合唱","sc":"齐声；合唱","pos":""},"cliff":{"hk":"懸崖","sc":"悬崖","pos":""},"climb":{"hk":"攀爬","sc":"攀爬","pos":""},"closed":{"hk":"關上","sc":"关上","pos":""},"clothes":{"hk":"衣服","sc":"衣服","pos":""},"combining":{"hk":"結合","sc":"结合","pos":""},"communication":{"hk":"通訊","sc":"通讯","pos":""},"consideration":{"hk":"考慮","sc":"考虑","pos":""},"constant":{"hk":"持續的","sc":"持续的","pos":""},"construction":{"hk":"建設","sc":"建设","pos":""},"continue":{"hk":"繼續","sc":"继续","pos":""},"continues":{"hk":"繼續","sc":"继续","pos":""},"contribute":{"hk":"貢獻","sc":"贡献","pos":""},"cost":{"hk":"費用","sc":"费用","pos":""},"county":{"hk":"縣","sc":"县","pos":""},"dati":{"hk":"達體（人名）","sc":"达体（人名）","pos":""},"datis":{"hk":"達體的","sc":"达体的","pos":""},"decided":{"hk":"決定","sc":"决定","pos":""},"dedication":{"hk":"奉獻","sc":"奉献","pos":""},"deliver":{"hk":"運送","sc":"运送","pos":""},"despite":{"hk":"儘管","sc":"尽管","pos":""},"developed":{"hk":"發展了","sc":"发展了","pos":""},"developing":{"hk":"發展中","sc":"发展中","pos":""},"down":{"hk":"向下","sc":"向下","pos":""},"drip":{"hk":"滴灌；滴","sc":"滴灌；滴","pos":""},"each":{"hk":"每一","sc":"每一","pos":""},"earlier":{"hk":"更早","sc":"更早","pos":""},"easier":{"hk":"更容易","sc":"更容易","pos":""},"education":{"hk":"教育","sc":"教育","pos":""},"educational":{"hk":"教育的","sc":"教育的","pos":""},"electricity":{"hk":"電力","sc":"电力","pos":""},"enabling":{"hk":"使能夠","sc":"使能够","pos":""},"endless":{"hk":"無盡的","sc":"无尽的","pos":""},"engage":{"hk":"參與","sc":"参与","pos":""},"enjoyed":{"hk":"享受","sc":"享受","pos":""},"ensures":{"hk":"確保","sc":"确保","pos":""},"ensuring":{"hk":"確保","sc":"确保","pos":""},"established":{"hk":"建立","sc":"建立","pos":""},"even":{"hk":"甚至","sc":"甚至","pos":""},"ever":{"hk":"曾經","sc":"曾经","pos":""},"everything":{"hk":"一切","sc":"一切","pos":""},"export":{"hk":"出口；外銷","sc":"出口；外销","pos":""},"fame":{"hk":"名氣","sc":"名气","pos":""},"familiar":{"hk":"熟悉的","sc":"熟悉的","pos":""},"farming":{"hk":"農耕","sc":"农耕","pos":""},"find":{"hk":"找到","sc":"找到","pos":""},"five":{"hk":"五","sc":"五","pos":""},"floor":{"hk":"地面","sc":"地面","pos":""},"for":{"hk":"為了","sc":"为了","pos":""},"forward":{"hk":"向前","sc":"向前","pos":""},"fostering":{"hk":"培育；促進","sc":"培育；促进","pos":""},"free":{"hk":"免費的","sc":"免费的","pos":""},"fresh":{"hk":"新鮮的；嶄新的","sc":"新鲜的；崭新的","pos":""},"from":{"hk":"從","sc":"从","pos":""},"fruits":{"hk":"水果","sc":"水果","pos":""},"further":{"hk":"進一步","sc":"进一步","pos":""},"gained":{"hk":"獲得","sc":"获得","pos":""},"gate":{"hk":"大門","sc":"大门","pos":""},"generate":{"hk":"產生","sc":"产生","pos":""},"gently":{"hk":"輕柔地","sc":"轻柔地","pos":""},"get":{"hk":"得到","sc":"得到","pos":""},"gets":{"hk":"得到","sc":"得到","pos":""},"goat":{"hk":"山羊","sc":"山羊","pos":""},"goats":{"hk":"山羊","sc":"山羊","pos":""},"government":{"hk":"政府","sc":"政府","pos":""},"greatly":{"hk":"大大地","sc":"大大地","pos":""},"growth":{"hk":"增長","sc":"增长","pos":""},"had":{"hk":"有過","sc":"有过","pos":""},"hailing":{"hk":"來自；稱讚","sc":"来自；称赞","pos":""},"harmonious":{"hk":"和諧的","sc":"和谐的","pos":""},"has":{"hk":"有","sc":"有","pos":""},"have":{"hk":"有","sc":"有","pos":""},"having":{"hk":"擁有","sc":"拥有","pos":""},"he":{"hk":"他","sc":"他","pos":""},"help":{"hk":"幫助","sc":"帮助","pos":""},"high":{"hk":"高的","sc":"高的","pos":""},"his":{"hk":"他的","sc":"他的","pos":""},"home":{"hk":"家","sc":"家","pos":""},"hope":{"hk":"希望","sc":"希望","pos":""},"hours":{"hk":"小時","sc":"小时","pos":""},"house":{"hk":"房屋","sc":"房屋","pos":""},"houses":{"hk":"房屋","sc":"房屋","pos":""},"housing":{"hk":"住房","sc":"住房","pos":""},"however":{"hk":"然而","sc":"然而","pos":""},"improve":{"hk":"改善","sc":"改善","pos":""},"improved":{"hk":"改善了","sc":"改善了","pos":""},"in":{"hk":"在…裏","sc":"在…里","pos":""},"including":{"hk":"包括","sc":"包括","pos":""},"income":{"hk":"收入","sc":"收入","pos":""},"increased":{"hk":"增加了","sc":"增加了","pos":""},"increasing":{"hk":"不斷增加","sc":"不断增加","pos":""},"industrial":{"hk":"工業的；產業的","sc":"工业的；产业的","pos":""},"internet":{"hk":"互聯網","sc":"互联网","pos":""},"into":{"hk":"進入","sc":"进入","pos":""},"is":{"hk":"是","sc":"是","pos":""},"it":{"hk":"它","sc":"它","pos":""},"its":{"hk":"它的","sc":"它的","pos":""},"job":{"hk":"工作","sc":"工作","pos":""},"just":{"hk":"剛剛；只是","sc":"刚刚；只是","pos":""},"known":{"hk":"聞名","sc":"闻名","pos":""},"labor":{"hk":"勞動","sc":"劳动","pos":""},"lack":{"hk":"缺乏","sc":"缺乏","pos":""},"ladder":{"hk":"梯子","sc":"梯子","pos":""},"land":{"hk":"土地","sc":"土地","pos":""},"landscape":{"hk":"景觀","sc":"景观","pos":""},"large":{"hk":"大的","sc":"大的","pos":""},"larger":{"hk":"更大的","sc":"更大的","pos":""},"last":{"hk":"最後","sc":"最后","pos":""},"level":{"hk":"水平面；水平","sc":"水平面；水平","pos":""},"liangshan":{"hk":"涼山","sc":"凉山","pos":""},"lie":{"hk":"位於","sc":"位于","pos":""},"life":{"hk":"生活","sc":"生活","pos":""},"lifting":{"hk":"提升；使脫貧","sc":"提升；使脱贫","pos":""},"lives":{"hk":"生活；生命","sc":"生活；生命","pos":""},"living":{"hk":"生活","sc":"生活","pos":""},"local":{"hk":"當地的","sc":"当地的","pos":""},"long":{"hk":"長的","sc":"长的","pos":""},"longer":{"hk":"更長","sc":"更长","pos":""},"look":{"hk":"看","sc":"看","pos":""},"made":{"hk":"使；製造","sc":"使；制造","pos":""},"make":{"hk":"使；製造","sc":"使；制造","pos":""},"many":{"hk":"很多","sc":"很多","pos":""},"may":{"hk":"五月；可能","sc":"五月；可能","pos":""},"medicines":{"hk":"藥物","sc":"药物","pos":""},"meter":{"hk":"米；公尺","sc":"米；公尺","pos":""},"meters":{"hk":"米；公尺","sc":"米；公尺","pos":""},"micro":{"hk":"微型的","sc":"微型的","pos":""},"mid":{"hk":"中部的","sc":"中部的","pos":""},"might":{"hk":"可能","sc":"可能","pos":""},"million":{"hk":"百萬","sc":"百万","pos":""},"millions":{"hk":"數以百萬","sc":"数以百万","pos":""},"minutes":{"hk":"分鐘","sc":"分钟","pos":""},"mirroring":{"hk":"反映","sc":"反映","pos":""},"modern":{"hk":"現代的","sc":"现代的","pos":""},"moment":{"hk":"片刻","sc":"片刻","pos":""},"more":{"hk":"更多","sc":"更多","pos":""},"morning":{"hk":"早上","sc":"早上","pos":""},"mose":{"hk":"某色（人名）","sc":"某色（人名）","pos":""},"most":{"hk":"最；大部分","sc":"最；大部分","pos":""},"mountain":{"hk":"山","sc":"山","pos":""},"mountainous":{"hk":"多山的","sc":"多山的","pos":""},"mountains":{"hk":"群山","sc":"群山","pos":""},"move":{"hk":"搬遷","sc":"搬迁","pos":""},"moved":{"hk":"搬遷了","sc":"搬迁了","pos":""},"name":{"hk":"名字","sc":"名字","pos":""},"near":{"hk":"附近","sc":"附近","pos":""},"nearly":{"hk":"將近","sc":"将近","pos":""},"needed":{"hk":"需要的","sc":"需要的","pos":""},"network":{"hk":"網絡","sc":"网络","pos":""},"new":{"hk":"新的","sc":"新的","pos":""},"no":{"hk":"沒有","sc":"没有","pos":""},"not":{"hk":"不","sc":"不","pos":""},"now":{"hk":"現在","sc":"现在","pos":""},"of":{"hk":"…的","sc":"…的","pos":""},"offer":{"hk":"提供","sc":"提供","pos":""},"old":{"hk":"舊的；年老的","sc":"旧的；年老的","pos":""},"on":{"hk":"在…上","sc":"在…上","pos":""},"one":{"hk":"一","sc":"一","pos":""},"only":{"hk":"只有","sc":"只有","pos":""},"opportunities":{"hk":"機會","sc":"机会","pos":""},"orange":{"hk":"橙；柑橘","sc":"橙；柑橘","pos":""},"other":{"hk":"其他","sc":"其他","pos":""},"out":{"hk":"出去","sc":"出去","pos":""},"over":{"hk":"超過","sc":"超过","pos":""},"own":{"hk":"自己的","sc":"自己的","pos":""},"packed":{"hk":"收拾行李；擠滿","sc":"收拾行李；挤满","pos":""},"parks":{"hk":"園區","sc":"园区","pos":""},"past":{"hk":"過去","sc":"过去","pos":""},"path":{"hk":"小路；道路","sc":"小路；道路","pos":""},"paused":{"hk":"停頓","sc":"停顿","pos":""},"people":{"hk":"人們","sc":"人们","pos":""},"per":{"hk":"每","sc":"每","pos":""},"pipes":{"hk":"水管；管道","sc":"水管；管道","pos":""},"plains":{"hk":"平原","sc":"平原","pos":""},"planted":{"hk":"種植","sc":"种植","pos":""},"pool":{"hk":"水池；匯集","sc":"水池；汇集","pos":""},"possibilities":{"hk":"可能性","sc":"可能性","pos":""},"previous":{"hk":"以前的","sc":"以前的","pos":""},"primary":{"hk":"主要的；小學的","sc":"主要的；小学的","pos":""},"progress":{"hk":"進步","sc":"进步","pos":""},"provide":{"hk":"提供","sc":"提供","pos":""},"provided":{"hk":"提供了","sc":"提供了","pos":""},"quickly":{"hk":"迅速地","sc":"迅速地","pos":""},"racking":{"hk":"（back-racking）艱辛勞累的","sc":"艰辛劳累的","pos":""},"raised":{"hk":"飼養；提高","sc":"饲养；提高","pos":""},"rebuild":{"hk":"重建","sc":"重建","pos":""},"receive":{"hk":"收到；接受","sc":"收到；接受","pos":""},"recognized":{"hk":"獲認可","sc":"获认可","pos":""},"region":{"hk":"地區","sc":"地区","pos":""},"registered":{"hk":"登記在冊的","sc":"登记在册的","pos":""},"remain":{"hk":"仍然；保持","sc":"仍然；保持","pos":""},"remaining":{"hk":"剩下的","sc":"剩下的","pos":""},"remarkable":{"hk":"顯著的","sc":"显著的","pos":""},"require":{"hk":"需要","sc":"需要","pos":""},"residents":{"hk":"居民","sc":"居民","pos":""},"resources":{"hk":"資源","sc":"资源","pos":""},"risk":{"hk":"風險","sc":"风险","pos":""},"running":{"hk":"流動的；運作","sc":"流动的；运作","pos":""},"rural":{"hk":"鄉村的","sc":"乡村的","pos":""},"safer":{"hk":"更安全的","sc":"更安全的","pos":""},"sales":{"hk":"銷售","sc":"销售","pos":""},"scale":{"hk":"規模","sc":"规模","pos":""},"sea":{"hk":"海","sc":"海","pos":""},"seen":{"hk":"看見","sc":"看见","pos":""},"sense":{"hk":"感覺","sc":"感觉","pos":""},"services":{"hk":"服務","sc":"服务","pos":""},"set":{"hk":"出發；設定","sc":"出发；设定","pos":""},"settle":{"hk":"定居","sc":"定居","pos":""},"several":{"hk":"幾個","sc":"几个","pos":""},"shadow":{"hk":"影子","sc":"影子","pos":""},"sheep":{"hk":"綿羊","sc":"绵羊","pos":""},"sichuan":{"hk":"四川","sc":"四川","pos":""},"signal":{"hk":"訊號","sc":"信号","pos":""},"significant":{"hk":"重大的","sc":"重大的","pos":""},"significantly":{"hk":"顯著地","sc":"显著地","pos":""},"simple":{"hk":"簡單的","sc":"简单的","pos":""},"since":{"hk":"自從","sc":"自从","pos":""},"skills":{"hk":"技能","sc":"技能","pos":""},"sky":{"hk":"天空","sc":"天空","pos":""},"slanted":{"hk":"斜照","sc":"斜照","pos":""},"small":{"hk":"小的","sc":"小的","pos":""},"some":{"hk":"一些","sc":"一些","pos":""},"source":{"hk":"來源","sc":"来源","pos":""},"specifically":{"hk":"特別地","sc":"特别地","pos":""},"standing":{"hk":"站立","sc":"站立","pos":""},"started":{"hk":"開始了","sc":"开始了","pos":""},"starting":{"hk":"開始","sc":"开始","pos":""},"steel":{"hk":"鋼","sc":"钢","pos":""},"sticks":{"hk":"棍子；樹枝","sc":"棍子；树枝","pos":""},"still":{"hk":"仍然","sc":"仍然","pos":""},"stores":{"hk":"商店；儲存","sc":"商店；储存","pos":""},"streams":{"hk":"溪流","sc":"溪流","pos":""},"such":{"hk":"這樣的","sc":"这样的","pos":""},"sunlight":{"hk":"陽光","sc":"阳光","pos":""},"supplies":{"hk":"供應品","sc":"供应品","pos":""},"sweeping":{"hk":"翻天覆地的；打掃","sc":"翻天覆地的；打扫","pos":""},"sweetest":{"hk":"最甜的","sc":"最甜的","pos":""},"swept":{"hk":"打掃了","sc":"打扫了","pos":""},"taking":{"hk":"拿取；進行","sc":"拿取；进行","pos":""},"tale":{"hk":"故事","sc":"故事","pos":""},"technology":{"hk":"科技","sc":"科技","pos":""},"tell":{"hk":"講述","sc":"讲述","pos":""},"than":{"hk":"比","sc":"比","pos":""},"thanks":{"hk":"多虧；感謝","sc":"多亏；感谢","pos":""},"that":{"hk":"那個","sc":"那个","pos":""},"the":{"hk":"這個（定冠詞）","sc":"这个（定冠词）","pos":""},"their":{"hk":"他們的","sc":"他们的","pos":""},"them":{"hk":"他們","sc":"他们","pos":""},"then":{"hk":"然後","sc":"然后","pos":""},"there":{"hk":"那裏","sc":"那里","pos":""},"these":{"hk":"這些","sc":"这些","pos":""},"they":{"hk":"他們","sc":"他们","pos":""},"this":{"hk":"這個","sc":"这个","pos":""},"those":{"hk":"那些","sc":"那些","pos":""},"three":{"hk":"三","sc":"三","pos":""},"tidied":{"hk":"整理了","sc":"整理了","pos":""},"to":{"hk":"到；向","sc":"到；向","pos":""},"today":{"hk":"今天","sc":"今天","pos":""},"top":{"hk":"頂部","sc":"顶部","pos":""},"tourism":{"hk":"旅遊業","sc":"旅游业","pos":""},"tourists":{"hk":"遊客","sc":"游客","pos":""},"toward":{"hk":"朝向","sc":"朝向","pos":""},"training":{"hk":"培訓","sc":"培训","pos":""},"transportation":{"hk":"交通運輸","sc":"交通运输","pos":""},"trees":{"hk":"樹","sc":"树","pos":""},"turned":{"hk":"轉身；變成","sc":"转身；变成","pos":""},"two":{"hk":"二；兩","sc":"二；两","pos":""},"under":{"hk":"在…之下","sc":"在…之下","pos":""},"undergone":{"hk":"經歷了","sc":"经历了","pos":""},"unwavering":{"hk":"堅定不移的","sc":"坚定不移的","pos":""},"up":{"hk":"向上","sc":"向上","pos":""},"upgraded":{"hk":"升級了","sc":"升级了","pos":""},"urban":{"hk":"城市的","sc":"城市的","pos":""},"use":{"hk":"使用","sc":"使用","pos":""},"used":{"hk":"使用過","sc":"使用过","pos":""},"using":{"hk":"使用","sc":"使用","pos":""},"usual":{"hk":"平常的","sc":"平常的","pos":""},"videos":{"hk":"影片","sc":"视频","pos":""},"views":{"hk":"景色；觀看次數","sc":"景色；观看次数","pos":""},"village":{"hk":"村莊","sc":"村庄","pos":""},"villagers":{"hk":"村民","sc":"村民","pos":""},"villages":{"hk":"村莊","sc":"村庄","pos":""},"vine":{"hk":"藤","sc":"藤","pos":""},"was":{"hk":"是（過去式）","sc":"是（过去式）","pos":""},"way":{"hk":"方法；路","sc":"方法；路","pos":""},"were":{"hk":"是（過去式）","sc":"是（过去式）","pos":""},"west":{"hk":"西部","sc":"西部","pos":""},"when":{"hk":"當…時","sc":"当…时","pos":""},"where":{"hk":"哪裏；在那裏","sc":"哪里；在那里","pos":""},"which":{"hk":"哪個；那個","sc":"哪个；那个","pos":""},"while":{"hk":"當…時；雖然","sc":"当…时；虽然","pos":""},"who":{"hk":"誰；…的人","sc":"谁；…的人","pos":""},"wide":{"hk":"廣闊的","sc":"广阔的","pos":""},"widely":{"hk":"廣泛地","sc":"广泛地","pos":""},"wife":{"hk":"妻子","sc":"妻子","pos":""},"will":{"hk":"將會","sc":"将会","pos":""},"with":{"hk":"與…一起","sc":"与…一起","pos":""},"within":{"hk":"在…之內","sc":"在…之内","pos":""},"without":{"hk":"沒有","sc":"没有","pos":""},"wooden":{"hk":"木製的","sc":"木制的","pos":""},"worry":{"hk":"擔心","sc":"担心","pos":""},"would":{"hk":"將會","sc":"将会","pos":""},"year":{"hk":"年","sc":"年","pos":""},"yi":{"hk":"彝族","sc":"彝族","pos":""},"yuan":{"hk":"元（人民幣）","sc":"元（人民币）","pos":""}};
+
+    var GLOSSARY = {
+      courtyard: { hk: `庭院／院子`, sc: `庭院／院子`, pos: `n.` },
+      perched: { hk: `坐落於高處`, sc: `坐落于高处`, pos: `v./adj.` },
+      terrace: { hk: `梯田／平台`, sc: `梯田／平台`, pos: `n.` },
+      soars: { hk: `高聳`, sc: `高耸`, pos: `v.` },
+      bittersweet: { hk: `苦樂參半的`, sc: `苦乐参半的`, pos: `adj.` },
+      farewell: { hk: `告別`, sc: `告别`, pos: `n.` },
+      ashes: { hk: `灰燼`, sc: `灰烬`, pos: `n.` },
+      firepit: { hk: `火塘`, sc: `火塘`, pos: `n.` },
+      strode: { hk: `大步向前走`, sc: `大步向前走`, pos: `v.` },
+      descend: { hk: `下山／下降`, sc: `下山／下降`, pos: `v.` },
+      fertile: { hk: `肥沃的`, sc: `肥沃的`, pos: `adj.` },
+      impoverished: { hk: `貧困的`, sc: `贫困的`, pos: `adj.` },
+      nestled: { hk: `坐落／依偎`, sc: `坐落／依偎`, pos: `v.` },
+      autonomous: { hk: `自治的`, sc: `自治的`, pos: `adj.` },
+      prefecture: { hk: `自治州／專區`, sc: `自治州／专区`, pos: `n.` },
+      vines: { hk: `藤條`, sc: `藤条`, pos: `n.` },
+      unavoidable: { hk: `無可避免的`, sc: `无可避免的`, pos: `adj.` },
+      poverty: { hk: `貧窮／貧困`, sc: `贫穷／贫困`, pos: `n.` },
+      transformation: { hk: `巨變／轉變`, sc: `巨变／转变`, pos: `n.` },
+      unprecedented: { hk: `史無前例的`, sc: `史无前例的`, pos: `adj.` },
+      initiative: { hk: `倡議／行動計劃`, sc: `倡议／行动计划`, pos: `n.` },
+      cooperative: { hk: `合作社`, sc: `合作社`, pos: `n.` },
+      navel: { hk: `臍橙 (navel orange)`, sc: `脐橙 (navel orange)`, pos: `n.` },
+      greenhouses: { hk: `溫室大棚`, sc: `温室大棚`, pos: `n.` },
+      cultivate: { hk: `種植／培育`, sc: `种植／培育`, pos: `v.` },
+      profitable: { hk: `有利可圖的`, sc: `有利可图的`, pos: `adj.` },
+      herb: { hk: `草藥`, sc: `草药`, pos: `n.` },
+      sanqi: { hk: `三七 (中藥材)`, sc: `三七 (中药材)`, pos: `n.` },
+      irrigation: { hk: `灌溉`, sc: `灌溉`, pos: `n.` },
+      station: { hk: `基站 (base station)`, sc: `基站 (base station)`, pos: `n.` },
+      drones: { hk: `無人機`, sc: `无人机`, pos: `n.` },
+      essential: { hk: `必需的／重要的`, sc: `必需的／重要的`, pos: `adj.` },
+      clinic: { hk: `診所／衛生室`, sc: `诊所／卫生室`, pos: `n.` },
+      lifeline: { hk: `生命線`, sc: `生命线`, pos: `n.` },
+      preschool: { hk: `幼兒園／學前教育`, sc: `幼儿园／学前教育`, pos: `n.` },
+      trek: { hk: `艱苦跋涉`, sc: `艰苦跋涉`, pos: `n.` },
+      celebrities: { hk: `名人／網紅`, sc: `名人／网红`, pos: `n.` },
+      stays: { hk: `民宿 (home stays)`, sc: `民宿 (home stays)`, pos: `n.` },
+      homestays: { hk: `民宿`, sc: `民宿`, pos: `n.` },
+      revenue: { hk: `收入／收益`, sc: `收入／收益`, pos: `n.` },
+      households: { hk: `戶／家庭`, sc: `户／家庭`, pos: `n.` },
+      unbearably: { hk: `難以承受地`, sc: `难以承受地`, pos: `adv.` },
+      infrastructure: { hk: `基礎設施`, sc: `基础设施`, pos: `n.` },
+      relocate: { hk: `搬遷／安置`, sc: `搬迁／安置`, pos: `v.` },
+      relocated: { hk: `搬遷了的`, sc: `搬迁了的`, pos: `adj.` },
+      apartments: { hk: `公寓／樓房`, sc: `公寓／楼房`, pos: `n.` },
+      repurposed: { hk: `改作他用`, sc: `改作他用`, pos: `v.` },
+      capita: { hk: `人均 (per capita)`, sc: `人均 (per capita)`, pos: `n.` },
+      breeding: { hk: `養殖業`, sc: `养殖业`, pos: `n.` },
+      circumstances: { hk: `情況／環境`, sc: `情况／环境`, pos: `n.` },
+      belongings: { hk: `隨身物品`, sc: `随身物品`, pos: `n.` },
+      bedding: { hk: `被褥寢具`, sc: `被褥寝具`, pos: `n.` },
+      resettlement: { hk: `安置區`, sc: `安置区`, pos: `n.` },
+      subsidies: { hk: `補貼／津貼`, sc: `补贴／津贴`, pos: `n.` },
+      adapt: { hk: `適應`, sc: `适应`, pos: `v.` },
+      stairways: { hk: `樓梯／階梯`, sc: `楼梯／阶梯`, pos: `n.` },
+      urbanization: { hk: `城鎮化`, sc: `城镇化`, pos: `n.` },
+      prosperity: { hk: `繁榮／富裕`, sc: `繁荣／富裕`, pos: `n.` },
+      resonate: { hk: `迴響／共鳴`, sc: `回响／共鸣`, pos: `v.` },
+      eradicating: { hk: `消除／根除`, sc: `消除／根除`, pos: `v.` },
+      sustainable: { hk: `可持續的`, sc: `可持续的`, pos: `adj.` },
+      revitalizing: { hk: `振興`, sc: `振兴`, pos: `v.` }
+    };
+
+    var RPG_CHAPTERS = [
+      {
+        speaker: {
+          'en': `MOSE DATI · PRE-2016 (VINE LADDER)`,
+          'zh-HK': `莫色達體 · 2016年前（藤製天梯）`,
+          'zh-CN': `莫色达体 · 2016年前（藤制天梯）`
+        },
+        text: {
+          'en': `High above 1,500 meters in Liangshan, our "Cliff Village" Atulie'er relied on a "Sky Ladder" of vines and wooden sticks. Climbing up or down took 2 to 3 risky hours—an unavoidable daily struggle.`,
+          'zh-HK': `在涼山海拔1,500多米的高處，我們阿土列爾「懸崖村」只能靠藤條和木棍編成的「天梯」出入。每次上下山要花兩至三小時，雖然危機四伏，卻別無選擇。`,
+          'zh-CN': `在凉山海拔1,500多米的高处，我们阿土列尔“悬崖村”只能靠藤条和木棍编成的“天梯”出入。每次上下山要花两至三小时，虽然危机四伏，却别无选择。`
+        }
+      },
+      {
+        speaker: {
+          'en': `VILLAGE CO-OP · 2016 (STEEL LADDER)`,
+          'zh-HK': `村合作社 · 2016年（鋼梯與農業）`,
+          'zh-CN': `村合作社 · 2016年（钢梯与农业）`
+        },
+        text: {
+          'en': `In 2016, 1 million yuan built a 1.5m-wide steel ladder from over 6,000 pipes! Our 400+ goats, 80+ sheep, navel oranges, and drip-irrigated sanqi herb greenhouses began thriving safely.`,
+          'zh-HK': `2016年政府籌集一百萬元，用6,000多根鋼管建成1.5米寬的鋼梯！400多隻山羊、80多隻綿羊、臍橙樹，加上滴灌溫室種植的三七草藥，令村民收入大增！`,
+          'zh-CN': `2016年政府筹集一百万元，用6,000多根钢管建成1.5米宽的钢梯！400多只山羊、80多只绵羊、脐橙树，加上滴灌温室种植的三七草药，令村民收入大增！`
+        }
+      },
+      {
+        speaker: {
+          'en': `CLINIC & TOURISM · 2016–2019 (4G & DRONES)`,
+          'zh-HK': `村診所與民宿 · 2016–2019年（4G與無人機）`,
+          'zh-CN': `村诊所与民宿 · 2016–2019年（4G与无人机）`
+        },
+        text: {
+          'en': `A 4G base station arrived! Drones delivered medicine in 5 minutes, kids attended free village preschool, and short videos drew nearly 100,000 tourists in 2019 to our stores and homestays.`,
+          'zh-HK': `4G基站建成了！無人機五分鐘就能把急需藥品送到診所，孩子能在村裡免費讀幼稚園；短片走紅更在2019年吸引近10萬名遊客光顧小店和民宿！`,
+          'zh-CN': `4G基站建成了！无人机五分钟就能把急需药品送到诊所，孩子能在村里免费读幼儿园；短视频走红更在2019年吸引近10万名游客光顾小店和民宿！`
+        }
+      },
+      {"speaker": {"en": "VILLAGERS · 2019 (VIDEOS & HOMESTAYS)", "zh-HK": "村民 · 2019年（短片與民宿）", "zh-CN": "村民 · 2019年（短视频与民宿）"}, "text": {"en": "Our short videos drew millions of views! Nearly 100,000 tourists came in 2019, so many of us opened small stores and homestays, which became our main income.", "zh-HK": "我們拍的短片有數百萬人次觀看！2019年近10萬名遊客到訪，不少村民開起小店和民宿，成為主要收入來源。", "zh-CN": "我们拍的短视频有数百万人次观看！2019年近10万名游客到访，不少村民开起小店和民宿，成为主要收入来源。"}},
+      {"speaker": {"en": "LOCAL GOVERNMENT · 2019 (THE DECISION)", "zh-HK": "當地政府 · 2019年（搬遷決定）", "zh-CN": "当地政府 · 2019年（搬迁决定）"}, "text": {"en": "84 households were still registered as poor. Improving roads, communication and power for everyone would cost too much, so relocation to new county apartments was chosen.", "zh-HK": "仍有84戶登記為貧困戶。若要讓全村脫貧，改善交通、通訊和電力的成本過高，政府決定幫他們搬到縣城的新樓房。", "zh-CN": "仍有84户登记为贫困户。若要让全村脱贫，改善交通、通信和电力的成本过高，政府决定帮他们搬到县城的新楼房。"}},
+      {
+        speaker: {
+          'en': `MOSE DATI · MAY 13, 2020 (RESETTLEMENT)`,
+          'zh-HK': `莫色達體 · 2020年5月13日（易地搬遷）`,
+          'zh-CN': `莫色达体 · 2020年5月13日（易地搬迁）`
+        },
+        text: {
+          'en': `With 84 households relocated to county apartments carrying just bedding and clothes, 10+ modern agricultural parks offer jobs while cliff houses turn into larger tourism & farming hubs!`,
+          'zh-HK': `84戶貧困戶帶著簡單被褥衣物搬進縣城新樓房！安置區旁有十多個現代農業產業園提供就業與培訓，山上舊屋則改作旅遊與規模化農牧業，大家共奔富裕！`,
+          'zh-CN': `84户贫困户带着简单被褥衣物搬进县城新楼房！安置区旁有十多个现代农业产业园提供就业与培训，山上旧屋则改作旅游与规模化农牧业，大家共奔富裕！`
+        }
+      },
+      {"speaker": {"en": "RESETTLED FAMILIES · AFTER MOVING (NEW JOBS)", "zh-HK": "搬遷家庭 · 搬遷後（培訓與就業）", "zh-CN": "搬迁家庭 · 搬迁后（培训与就业）"}, "text": {"en": "More than 10 modern agricultural parks near our new homes offer jobs. Skills training, labour export services and subsidies help us adapt to city life.", "zh-HK": "新居附近有十多個現代農業產業園提供工作。技能培訓、勞務輸出服務和補貼，幫助我們適應城市生活。", "zh-CN": "新居附近有十多个现代农业产业园提供工作。技能培训、劳务输出服务和补贴，帮助我们适应城市生活。"}},
+      {"speaker": {"en": "CLIFF VILLAGE · THE FUTURE (SHARED PROSPERITY)", "zh-HK": "懸崖村 · 未來（共同邁向富裕）", "zh-CN": "悬崖村 · 未来（共同迈向富裕）"}, "text": {"en": "Old cliff houses can serve tourism, and those who stay have more land for farming and breeding. From vine ladder to steel ladder to stairways, we move forward together!", "zh-HK": "山上舊屋可發展旅遊，留村的人有更多土地從事種植和養殖。從藤梯到鋼梯，再到樓梯，大家一起向前走！", "zh-CN": "山上旧屋可发展旅游，留村的人有更多土地从事种植和养殖。从藤梯到钢梯，再到楼梯，大家一起向前走！"}}
+    ];
+
+    var QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        type: `mc`,
+        para: 1,
+        prompt: {
+          'en': `1. On May 13, 2020, how old was Mose Dati and how high was his terrace above sea level?`,
+          'zh-HK': `1. 2020年5月13日，莫色達體幾歲？他的半山平台海拔大約多高？`,
+          'zh-CN': `1. 2020年5月13日，莫色达体几岁？他的半山平台海拔大约多高？`
+        },
+        options: [
+          { key: `A`, text: `45 years old; 1,000 meters` },
+          { key: `B`, text: `51 years old; more than 1,500 meters` },
+          { key: `C`, text: `60 years old; 2,500 meters` },
+          { key: `D`, text: `51 years old; 800 meters` }
+        ],
+        answer: `B`
+      },
+      {
+        id: `q2`,
+        type: `mc`,
+        para: 2,
+        prompt: {
+          'en': `2. Why was Atulie'er widely known as "Cliff Village"?`,
+          'zh-HK': `2. 為何阿土列爾村被廣泛稱為「懸崖村」？`,
+          'zh-CN': `2. 为何阿土列尔村被广泛称为“悬崖村”？`
+        },
+        options: [
+          { key: `A`, text: `It was built inside a canyon cave` },
+          { key: `B`, text: `Only goats could live there` },
+          { key: `C`, text: `It got its name from the "Sky Ladder" made of vines and wooden sticks` },
+          { key: `D`, text: `Tourists named it after 2019` }
+        ],
+        answer: `C`
+      },
+      {
+        id: `q3`,
+        type: `mc`,
+        para: 4,
+        prompt: {
+          'en': `3. How much did the local government raise in 2016 for the steel ladder, and how many steel pipes were used?`,
+          'zh-HK': `3. 2016年地方政府籌集了多少資金建造鋼梯？共使用了多少根鋼管？`,
+          'zh-CN': `3. 2016年地方政府筹集了多少资金建造钢梯？共使用了多少根钢管？`
+        },
+        options: [
+          { key: `A`, text: `One million yuan; over 6,000 steel pipes` },
+          { key: `B`, text: `Ten million yuan; 1,500 steel pipes` },
+          { key: `C`, text: `One hundred thousand yuan; 600 steel pipes` },
+          { key: `D`, text: `Four hundred thousand yuan; 4,000 steel pipes` }
+        ],
+        answer: `A`
+      },
+      {
+        id: `q4`,
+        type: `mc`,
+        para: 5,
+        prompt: {
+          'en': `4. After the 4G base station was built, how fast could drones deliver essential medicines to the village clinic?`,
+          'zh-HK': `4. 4G基站建成後，無人機可在多長時間內把必需藥品送到村診所？`,
+          'zh-CN': `4. 4G基站建成后，无人机可在多长时间内把必需药品送到村诊所？`
+        },
+        options: [
+          { key: `A`, text: `Within two hours` },
+          { key: `B`, text: `Within thirty minutes` },
+          { key: `C`, text: `Within five minutes` },
+          { key: `D`, text: `Within one day` }
+        ],
+        answer: `C`
+      },
+      {
+        id: `q5`,
+        type: `mc`,
+        para: 7,
+        prompt: {
+          'en': `5. Why did the local government decide to relocate the 84 remaining impoverished households to county apartments?`,
+          'zh-HK': `5. 地方政府為何決定將餘下84戶貧困戶搬遷到縣城的樓房？`,
+          'zh-CN': `5. 地方政府为何决定将余下84户贫困户搬迁到县城的楼房？`
+        },
+        options: [
+          { key: `A`, text: `The steel ladder broke in 2019` },
+          { key: `B`, text: `Further improving cliff infrastructure (transport, communication, electricity) had an unbearably high cost` },
+          { key: `C`, text: `Villagers disliked growing sanqi` },
+          { key: `D`, text: `Tourism was banned in Liangshan` }
+        ],
+        answer: `B`
+      },
+      {
+        id: `q6`,
+        type: `blank`,
+        para: 2,
+        prompt: {
+          'en': `6. [Fill-in-the-blank] In the past, villagers had to climb the vine ladder for ______ to three hours to get up and down from the mountain.`,
+          'zh-HK': `6. [填充題] 過去村民上下山需要攀爬藤梯 ______ 至三小時（請填寫英文數字或阿拉伯數字）。`,
+          'zh-CN': `6. [填空题] 过去村民上下山需要攀爬藤梯 ______ 至三小时（请填写英文数字或阿拉伯数字）。`
+        },
+        accepted: [`two`, `2`],
+        displayAnswer: `two (2)`
+      },
+      {
+        id: `q7`,
+        type: `blank`,
+        para: 4,
+        prompt: {
+          'en': `7. [Fill-in-the-blank] In several acres of greenhouses, villagers cultivated the profitable herb ______ using drip irrigation technology.`,
+          'zh-HK': `7. [填充題] 在數畝溫室中，村民利用滴灌技術種植了高收益的草藥 ______（請填英文名稱）。`,
+          'zh-CN': `7. [填空题] 在数亩温室中，村民利用滴灌技术种植了高收益的草药 ______（请填英文名称）。`
+        },
+        accepted: [`sanqi`],
+        displayAnswer: `sanqi`
+      },
+      {
+        id: `q8`,
+        type: `blank`,
+        para: 6,
+        prompt: {
+          'en': `8. [Fill-in-the-blank] "Cliff Village" gained fame online and attracted nearly ______ tourists in 2019.`,
+          'zh-HK': `8. [填充題] 「懸崖村」在網上走紅後，2019年吸引了近 ______ 名遊客（請填寫數字）。`,
+          'zh-CN': `8. [填空题] “悬崖村”在网上走红后，2019年吸引了近 ______ 名游客（请填写数字）。`
+        },
+        accepted: [`100,000`, `100000`, `one hundred thousand`],
+        displayAnswer: `100,000`
+      },
+      {
+        id: `q9`,
+        type: `blank`,
+        para: 9,
+        prompt: {
+          'en': `9. [Fill-in-the-blank] During the 2020 relocation, Mose Dati and other villagers carried only simple belongings: just bedding and ______.`,
+          'zh-HK': `9. [填充題] 2020年搬遷時，莫色達體等村民只帶了簡單物品：被褥和 ______（請填英文詞彙）。`,
+          'zh-CN': `9. [填空题] 2020年搬迁时，莫色达体等村民只带了简单物品：被褥和 ______（请填英文词汇）。`
+        },
+        accepted: [`clothes`, `clothing`],
+        displayAnswer: `clothes`
+      },
+      {
+        id: `q10`,
+        type: `blank`,
+        para: 9,
+        prompt: {
+          'en': `10. [Fill-in-the-blank] More than ______ modern agricultural industrial parks were developed near the resettlement areas to offer jobs.`,
+          'zh-HK': `10. [填充題] 安置區附近發展了超過 ______ 個現代農業產業園以提供當地就業機會（填寫數字）。`,
+          'zh-CN': `10. [填空题] 安置区附近发展了超过 ______ 个现代农业产业园以提供当地就业机会（填写数字）。`
+        },
+        accepted: [`10`, `ten`],
+        displayAnswer: `10`
+      }
+    ];
+
+    var OPEN_QUESTIONS = [
+      {
+        id: `open1`,
+        prompt: {
+          'en': `Open Q1: How did the steel ladder and 4G network change daily life and income for Atulie'er villagers? Give at least two specific examples from the article.`,
+          'zh-HK': `開放題 1：鋼梯和4G網絡如何改變阿土列爾村村民的日常生活與收入？請舉出文中至少兩個具體例子。`,
+          'zh-CN': `开放题 1：钢梯和4G网络如何改变阿土列尔村村民的日常生活与收入？请举出文中至少两个具体例子。`
+        }
+      },
+      {
+        id: `open2`,
+        prompt: {
+          'en': `Open Q2: Explain why relocating the 84 households while repurposing cliff houses for tourism benefits both relocated residents and remaining villagers.`,
+          'zh-HK': `開放題 2：請結合文章第7至10段，說明為何搬遷84戶貧困戶並將舊屋改作旅遊用途能讓搬遷戶與留守村民雙方受惠。`,
+          'zh-CN': `开放题 2：请结合文章第7至10段，说明为何搬迁84户贫困户并将旧屋改作旅游用途能让搬迁户与留守村民双方受惠。`
+        }
+      }
+    ];
+
+    /* ============================================================
+       2. TRANSLATION DICTIONARY (EN / 繁體中文 / 簡體中文)
+       ============================================================ */
+    var I18N = {
+      'en': {
+        kicker: `GBA 16-BIT HARVEST ALMANAC · 懸崖村教學儀表板`,
+        mainTitle: `The Transformation of Cliff Village: From Vine Ladder to Steel Ladder`,
+        subtitle: `Atulie'er Village (阿土列爾村) · Liangshan Yi Autonomous Prefecture, Sichuan · Date: ${TODAY_DATE}`,
+        navRpg: `🎮 1. RPG Timeline Story`,
+        navReader: `📖 2. Article & Local TTS`,
+        navQuiz: `📝 3. 10-Q Quiz & Open Qs`,
+        navVault: `🔐 4. Teacher RESULT Vault`,
+        kpi1Lbl: `TERRACE ELEVATION`,
+        kpi1Note: `Above sea level; formerly a 2–3 hour vine climb`,
+        kpi2Lbl: `2016 STEEL LADDER`,
+        kpi2Note: `Steel pipes · 1.5m wide · ¥1 million raised`,
+        kpi3Lbl: `2019 TOURISM BOOM`,
+        kpi3Note: `Visitors drawn by 4G, homestays & short videos`,
+        kpi4Lbl: `2020 RESETTLEMENT`,
+        kpi4Note: `Impoverished households moved; 10+ agri-parks`,
+        rpgTag: `STAGE CHRONICLE`,
+        rpgHeading: `GBA RPG Timeline: Cliff Village's Journey`,
+        chapBtns: [`1. Vine Ladder`, `2. Steel & Farm`, `3. 4G & Drones`, `4. Videos & Homestays`, `5. The Decision`, `6. Relocation`, `7. New Jobs`, `8. The Future`],
+        btnPrev: `◀ Prev`,
+        btnNext: `Next ▶`,
+        btnAutoPlay: `⏯ Auto Play`,
+        btnAutoPause: `⏸ Pause Auto`,
+        readerTag: `SOURCE TEXT & AUDIO`,
+        readerHeading: `Interactive Article Reader & Local TTS`,
+        btnReadAll: `🔊 Read All`,
+        btnStop: `⏹ Stop`,
+        lblAccent: `VOICE ACCENT (NATIVE TTS)`,
+        lblSpeed: `READING SPEED (0.8x – 1.3x)`,
+        readerHint: `💡 Hover/tap words for bilingual tooltips · Double-click any English word for pronunciation · Click ¶ to read paragraph`,
+        inspectorEmpty: `Hover or click a word to view bilingual HK/SC translation, or double-click any English word to pronounce it.`,
+        btnPronounce: `🔊 Pronounce`,
+        quizTag: `15-MIN ASSESSMENT`,
+        quizHeading: `Comprehension Quiz & Open Reflection`,
+        lblStudentId: `STUDENT ID (1 SUBMISSION PER ID)`,
+        lblQuizPw: `QUIZ PASSWORD`,
+        btnUnlockQuiz: `🔓 Start / Unlock`,
+        btnSubmitQuiz: `✅ Submit Quiz`,
+        vaultTag: `TEACHER VAULT`,
+        vaultHeading: `Class Analytics & RESULT Vault`,
+        vaultGateDesc: `Enter the teacher password to view class scores, inspect open-ended answers, sort results, and export CSV (${TODAY_DATE}).`,
+        lblVaultPw: `TEACHER PASSWORD`,
+        btnUnlockVault: `🔓 Unlock Vault`,
+        btnLockVault: `🔒 Lock`,
+        vkpi1: `SUBMISSIONS`,
+        vkpi2: `AVG SCORE`,
+        vkpi3: `AVG TIME`,
+        vkpi4: `TOP SCORE`,
+        vaultChartTitle: `SCORE DISTRIBUTION BY STUDENT`,
+        sortId: `⇅ Student ID`,
+        sortScore: `⇅ Score %`,
+        sortSpeed: `⇅ Speed`,
+        exportCsv: `📥 Export CSV`,
+        clearVault: `🗑 Reset Data`,
+        thId: `ID`,
+        thScore: `Score`,
+        thTime: `Time`,
+        thDate: `Date`,
+        thAction: `Open Qs`,
+        mascotHint: `Drag 360° · Click: Day/Night`,
+        mascotHintBall: `Click Pokéball to summon!`,
+        jumpText: `🔎 Jump to ¶`,
+        correctTag: `✅ Correct`,
+        wrongTag: `❌ Incorrect`
+      },
+      'zh-HK': {
+        kicker: `GBA 16-BIT 牧場物語教學版 · 懸崖村的巨變`,
+        mainTitle: `懸崖村的巨變：從藤梯到鋼梯 · From Vine Ladder to Steel Ladder`,
+        subtitle: `四川省涼山彝族自治州阿土列爾村 · 海拔1,500米以上 · 日期：${TODAY_DATE}`,
+        navRpg: `🎮 1. RPG 歷史時間軸`,
+        navReader: `📖 2. 雙語閱讀與語音`,
+        navQuiz: `📝 3. 十題測驗與開放題`,
+        navVault: `🔐 4. 教師 RESULT 數據庫`,
+        kpi1Lbl: `村落海拔高度`,
+        kpi1Note: `海拔1,500米以上；昔日攀爬藤梯需2至3小時`,
+        kpi2Lbl: `2016年鋼梯工程`,
+        kpi2Note: `6,000多根鋼管 · 寬1.5米 · 籌資100萬元`,
+        kpi3Lbl: `2019年旅遊爆發`,
+        kpi3Note: `4G網紅短片帶動，全年吸引近10萬遊客`,
+        kpi4Lbl: `2020年易地搬遷`,
+        kpi4Note: `84戶貧困戶遷入縣城；建10多個產業園`,
+        rpgTag: `像素劇情編年史`,
+        rpgHeading: `GBA RPG 時間軸：懸崖村蛻變歷程`,
+        chapBtns: [`1. 藤製天梯`, `2. 鋼梯與溫室`, `3. 4G與無人機`, `4. 短片與民宿`, `5. 搬遷決定`, `6. 易地搬遷`, `7. 培訓就業`, `8. 共同富裕`],
+        btnPrev: `◀ 上一章`,
+        btnNext: `下一章 ▶`,
+        btnAutoPlay: `⏯ 自動播放`,
+        btnAutoPause: `⏸ 暫停播放`,
+        readerTag: `雙語原文與本地語音`,
+        readerHeading: `互動文章閱讀器與本地 TTS 引擎`,
+        btnReadAll: `🔊 朗讀全文`,
+        btnStop: `⏹ 停止`,
+        lblAccent: `語音口音（本地離線引擎）`,
+        lblSpeed: `語速調節（0.8x – 1.3x）`,
+        readerHint: `💡 懸停或點擊詞彙顯示雙語解釋 · 雙擊任何英文單詞立即發音 · 點擊 ¶ 朗讀該段`,
+        inspectorEmpty: `懸停或點擊單詞可查看繁／簡中文翻譯，雙擊任何英文單詞即可即時發音。`,
+        btnPronounce: `🔊 發音`,
+        quizTag: `15分鐘限時測驗`,
+        quizHeading: `閱讀理解測驗（10題）與開放反思題（2題）`,
+        lblStudentId: `學生編號（每個編號限交一次）`,
+        lblQuizPw: `測驗密碼`,
+        btnUnlockQuiz: `🔓 開始／解鎖測驗`,
+        btnSubmitQuiz: `✅ 提交測驗`,
+        vaultTag: `教師數據金庫`,
+        vaultHeading: `班級成績分析與 RESULT 數據庫`,
+        vaultGateDesc: `請輸入教師密碼以查閱全班分數、檢視開放題作答、按編號／分數／速度排序及匯出 CSV（${TODAY_DATE}）。`,
+        lblVaultPw: `教師密碼`,
+        btnUnlockVault: `🔓 解鎖數據庫`,
+        btnLockVault: `🔒 上鎖`,
+        vkpi1: `已提交人數`,
+        vkpi2: `平均得分`,
+        vkpi3: `平均用時`,
+        vkpi4: `最高得分`,
+        vaultChartTitle: `學生得分分佈圖`,
+        sortId: `⇅ 按學生編號`,
+        sortScore: `⇅ 按得分 %`,
+        sortSpeed: `⇅ 按作答速度`,
+        exportCsv: `📥 匯出 CSV`,
+        clearVault: `🗑 重設數據`,
+        thId: `學生編號`,
+        thScore: `得分`,
+        thTime: `用時`,
+        thDate: `日期`,
+        thAction: `開放題`,
+        mascotHint: `拖曳360°旋轉 · 點擊切換日／夜`,
+        mascotHintBall: `點擊精靈球召喚妙脆角！`,
+        jumpText: `🔎 跳轉至第 ¶`,
+        correctTag: `✅ 答對`,
+        wrongTag: `❌ 答錯`
+      },
+      'zh-CN': {
+        kicker: `GBA 16-BIT 牧场物语教学版 · 悬崖村的巨变`,
+        mainTitle: `悬崖村的巨变：从藤梯到钢梯 · From Vine Ladder to Steel Ladder`,
+        subtitle: `四川省凉山彝族自治州阿土列尔村 · 海拔1,500米以上 · 日期：${TODAY_DATE}`,
+        navRpg: `🎮 1. RPG 历史时间轴`,
+        navReader: `📖 2. 双语阅读与语音`,
+        navQuiz: `📝 3. 十题测验与开放题`,
+        navVault: `🔐 4. 教师 RESULT 数据库`,
+        kpi1Lbl: `村落海拔高度`,
+        kpi1Note: `海拔1,500米以上；昔日攀爬藤梯需2至3小时`,
+        kpi2Lbl: `2016年钢梯工程`,
+        kpi2Note: `6,000多根钢管 · 宽1.5米 · 筹资100万元`,
+        kpi3Lbl: `2019年旅游爆发`,
+        kpi3Note: `4G网红短视频带动，全年吸引近10万游客`,
+        kpi4Lbl: `2020年易地搬迁`,
+        kpi4Note: `84户贫困户迁入县城；建10多个产业园`,
+        rpgTag: `像素剧情编年史`,
+        rpgHeading: `GBA RPG 时间轴：悬崖村蜕变历程`,
+        chapBtns: [`1. 藤制天梯`, `2. 钢梯与温室`, `3. 4G与无人机`, `4. 短视频与民宿`, `5. 搬迁决定`, `6. 易地搬迁`, `7. 培训就业`, `8. 共同富裕`],
+        btnPrev: `◀ 上一章`,
+        btnNext: `下一章 ▶`,
+        btnAutoPlay: `⏯ 自动播放`,
+        btnAutoPause: `⏸ 暂停播放`,
+        readerTag: `双语原文与本地语音`,
+        readerHeading: `互动文章阅读器与本地 TTS 引擎`,
+        btnReadAll: `🔊 朗读全文`,
+        btnStop: `⏹ 停止`,
+        lblAccent: `语音口音（本地离线引擎）`,
+        lblSpeed: `语速调节（0.8x – 1.3x）`,
+        readerHint: `💡 悬停或点击词汇显示双语解释 · 双击任何英文单词立即发音 · 点击 ¶ 朗读该段`,
+        inspectorEmpty: `悬停或点击单词可查看繁／简中文翻译，双击任何英文单词即可即时发音。`,
+        btnPronounce: `🔊 发音`,
+        quizTag: `15分钟限时测验`,
+        quizHeading: `阅读理解测验（10题）与开放反思题（2题）`,
+        lblStudentId: `学生编号（每个编号限交一次）`,
+        lblQuizPw: `测验密码`,
+        btnUnlockQuiz: `🔓 开始／解锁测验`,
+        btnSubmitQuiz: `✅ 提交测验`,
+        vaultTag: `教师数据金库`,
+        vaultHeading: `班级成绩分析与 RESULT 数据库`,
+        vaultGateDesc: `请输入教师密码以查阅全班分数、检视开放题作答、按编号／分数／速度排序及导出 CSV（${TODAY_DATE}）。`,
+        lblVaultPw: `教师密码`,
+        btnUnlockVault: `🔓 解锁数据库`,
+        btnLockVault: `🔒 上锁`,
+        vkpi1: `已提交人数`,
+        vkpi2: `平均得分`,
+        vkpi3: `平均用时`,
+        vkpi4: `最高得分`,
+        vaultChartTitle: `学生得分分布图`,
+        sortId: `⇅ 按学生编号`,
+        sortScore: `⇅ 按得分 %`,
+        sortSpeed: `⇅ 按作答速度`,
+        exportCsv: `📥 导出 CSV`,
+        clearVault: `🗑 重设数据`,
+        thId: `学生编号`,
+        thScore: `得分`,
+        thTime: `用时`,
+        thDate: `日期`,
+        thAction: `开放题`,
+        mascotHint: `拖拽360°旋转 · 点击切换日／夜`,
+        mascotHintBall: `点击精灵球召唤妙脆角！`,
+        jumpText: `🔎 跳转至第 ¶`,
+        correctTag: `✅ 答对`,
+        wrongTag: `❌ 答错`
+      }
+    };
+
+    /* ============================================================
+       3. PERSISTENT APP STATE (notebookAppApi + safe memory fallback)
+       ============================================================ */
+    var appState = {
+      lang: `en`,
+      nightMode: false,
+      pokeballMode: true,
+      mascotPos: null,
+      rpgChapter: 0,
+      voiceRegion: `en-US`,
+      ttsSpeed: 1.0,
+      draft: {
+        studentId: ``,
+        quizPassword: ``,
+        unlocked: false,
+        startedAtMs: null,
+        remainingSeconds: 900,
+        answers: {},
+        open1: ``,
+        open2: ``
+      },
+      submissions: []
+    };
+
+    var rpgAutoTimer = null;
+    var rpgTypeTimer = null;
+    var quizTimerInterval = null;
+    var pokeballRollInterval = null;
+    var vaultUnlocked = false;
+    var vaultSortKey = `score`;
+    var vaultSortAsc = false;
+    var inspectedWord = ``;
+    var activeSubmissionView = null;
+
+    // 成績存在本機瀏覽器，重新整理或更新網頁後仍保留
+    var RECORDS_KEY = `cliffVillageRecords_v1`;
+
+    // 時間以網站伺服器為準（中國時間 UTC+8），不看裝置日期
+    var serverBase = null;
+
+    async function syncTime() {
+      // 在本機直接開啟檔案時，改用裝置日期；發佈到網站後自動用網絡時間
+      if (location.protocol === `file:`) return true;
+      // 同步失敗時保留上次取得的時間
+      try {
+        var res = await fetch(`${location.href.split(/[?#]/)[0]}?t=${Math.random()}`, { method: `HEAD`, cache: `no-store` });
+        var t = Date.parse(res.headers.get(`Date`));
+        if (!t) return false;
+        serverBase = t + (Number(res.headers.get(`Age`)) || 0) * 1000 - performance.now();
+        return true;
+      } catch (err) {
+        // 沒有網絡，或直接開啟本機檔案
+      }
+      return false;
+    }
+
+    function nowStamp() {
+      var ms = serverBase === null ? Date.now() : serverBase + performance.now();
+      return new Date(ms + 8 * 3600000).toISOString().slice(0, 19).replace(`T`, ` `);
+    }
+
+    var NO_TIME_MSG = `無法取得網絡時間，請連網並從網站網址開啟。 / Cannot get network time.`;
+
+    function readLocalRecords() {
+      try {
+        var list = JSON.parse(localStorage.getItem(RECORDS_KEY) || `[]`);
+        return Array.isArray(list) ? list : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveLocalRecords() {
+      try {
+        localStorage.setItem(RECORDS_KEY, JSON.stringify(appState.submissions));
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function backupRecords() {
+      var url = URL.createObjectURL(new Blob([JSON.stringify(appState.submissions, null, 2)], { type: `application/json` }));
+      var a = document.createElement(`a`);
+      a.href = url;
+      a.download = `cliff-village-backup-${nowStamp().replace(/[ :]/g, `-`)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // 合併匯入（可匯入多部裝置的備份）；相同學號與時間不重複
+    function importRecords(input) {
+      var file = input.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function() {
+        try {
+          var added = 0;
+          JSON.parse(reader.result).forEach(function(r) {
+            var ok = r && /^[0-9A-Za-z_-]+$/.test(r.studentId) && typeof r.scorePct === `number` && r.answers;
+            var dup = ok && appState.submissions.some(function(x) { return x.studentId === r.studentId && x.submittedAt === r.submittedAt; });
+            if (ok && !dup) { appState.submissions.push(r); added += 1; }
+          });
+          persistState();
+          renderVault();
+          setVaultMsg(`已匯入 ${added} 筆紀錄。`, `success`);
+        } catch (err) {
+          setVaultMsg(`無法讀取此備份檔。`, `error`);
+        }
+        input.value = ``;
+      };
+      reader.readAsText(file);
+    }
+
+    // 未提交的作答按學號暫存在本機
+    var DRAFTS_KEY = `cliffVillageDrafts_v1`;
+    var draftOwner = null;
+
+    function readDrafts() {
+      try { return JSON.parse(localStorage.getItem(DRAFTS_KEY)) || {}; } catch (err) { return {}; }
+    }
+
+    function nowMs() {
+      return serverBase === null ? Date.now() : serverBase + performance.now();
+    }
+
+    // 離開超過 10 秒才算一次；只有第一次可暫停最多 3 分鐘
+    function applyAway(d) {
+      var now = nowMs();
+      var away = d.lastSeen ? Math.floor((now - d.lastSeen) / 1000) : 0;
+      d.lastSeen = now;
+      if (away < 10) return;
+      var free = d.leaveUsed ? 0 : 180;
+      d.leaveUsed = true;
+      d.remainingSeconds = Math.max(0, d.remainingSeconds - Math.max(0, away - free));
+    }
+
+    function saveDraft() {
+      if (!draftOwner) return;
+      var all = readDrafts();
+      var d = appState.draft;
+      if (findSubmissionByStudent(draftOwner)) delete all[draftOwner];
+      else all[draftOwner] = { answers: d.answers, open1: d.open1, open2: d.open2, remainingSeconds: d.remainingSeconds, lastSeen: d.lastSeen, leaveUsed: d.leaveUsed };
+      try { localStorage.setItem(DRAFTS_KEY, JSON.stringify(all)); } catch (err) {}
+    }
+
+    function loadDraft(sid) {
+      if (draftOwner === sid) return;
+      var saved = readDrafts()[sid] || {};
+      draftOwner = sid;
+      appState.draft.answers = saved.answers || {};
+      appState.draft.open1 = saved.open1 || ``;
+      appState.draft.open2 = saved.open2 || ``;
+      appState.draft.remainingSeconds = typeof saved.remainingSeconds === `number` ? saved.remainingSeconds : 900;
+      appState.draft.startedAtMs = Date.now();
+      appState.draft.lastSeen = saved.lastSeen || null;
+      appState.draft.leaveUsed = !!saved.leaveUsed;
+      applyAway(appState.draft);
+      [`open1`, `open2`].forEach(function(key) {
+        var el = document.querySelector(`textarea[oninput*="${key}"]`) || document.getElementById(`input-${key}`);
+        if (el) el.value = appState.draft[key];
+      });
+    }
+
+    async function persistState() {
+      saveDraft();
+      var badge = document.getElementById(`ui-save-badge`);
+      if (badge) {
+        badge.textContent = `💾 SAVING…`;
+      }
+      var savedLocally = saveLocalRecords();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent resilience
+      }
+      if (badge) {
+        badge.textContent = savedLocally ? `💾 AUTO-SAVED · ${nowStamp().slice(11)}` : `⚠️ NOT SAVED`;
+      }
+    }
+
+    async function loadPersistedState() {
+      appState.submissions = readLocalRecords();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.lang) appState.lang = saved.lang;
+            if (typeof saved.nightMode === `boolean`) appState.nightMode = saved.nightMode;
+            if (typeof saved.pokeballMode === `boolean`) appState.pokeballMode = saved.pokeballMode;
+            if (saved.mascotPos) appState.mascotPos = saved.mascotPos;
+            if (typeof saved.rpgChapter === `number`) appState.rpgChapter = saved.rpgChapter;
+            if (saved.voiceRegion) appState.voiceRegion = saved.voiceRegion;
+            if (typeof saved.ttsSpeed === `number`) appState.ttsSpeed = saved.ttsSpeed;
+            if (saved.draft && typeof saved.draft === `object`) {
+              appState.draft = Object.assign({}, appState.draft, saved.draft);
+              if (!appState.draft.answers) appState.draft.answers = {};
+            }
+            if (Array.isArray(saved.submissions)) {
+              appState.submissions = saved.submissions;
+            }
+          }
+        }
+      } catch (err) {
+        // Use defaults
+      }
+    }
+
+    /* ============================================================
+       4. LANGUAGE & DAY/NIGHT MODE
+       ============================================================ */
+    function setLanguage(lang) {
+      appState.lang = lang;
+      applyTranslations();
+      renderRpgDialogue(false);
+      renderQuiz();
+      if (vaultUnlocked) renderVault();
+      persistState();
+    }
+
+    function applyTranslations() {
+      var t = I18N[appState.lang] || I18N[`en`];
+      var setText = function(id, val) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText(`ui-kicker`, t.kicker);
+      setText(`ui-main-title`, t.mainTitle);
+      document.title = t.mainTitle;
+      setText(`ui-subtitle`, t.subtitle);
+      setText(`nav-rpg`, t.navRpg);
+      setText(`nav-reader`, t.navReader);
+      setText(`nav-quiz`, t.navQuiz);
+      setText(`nav-vault`, t.navVault);
+
+      setText(`kpi1-lbl`, t.kpi1Lbl);
+      setText(`kpi1-note`, t.kpi1Note);
+      setText(`kpi2-lbl`, t.kpi2Lbl);
+      setText(`kpi2-note`, t.kpi2Note);
+      setText(`kpi3-lbl`, t.kpi3Lbl);
+      setText(`kpi3-note`, t.kpi3Note);
+      setText(`kpi4-lbl`, t.kpi4Lbl);
+      setText(`kpi4-note`, t.kpi4Note);
+
+      setText(`rpg-tag`, t.rpgTag);
+      setText(`rpg-heading`, t.rpgHeading);
+      for (var i = 0; i < 8; i++) {
+        setText(`chap-btn-${i}`, t.chapBtns[i]);
+      }
+      setText(`btn-rpg-prev`, t.btnPrev);
+      setText(`btn-rpg-next`, t.btnNext);
+      setText(`btn-rpg-auto`, rpgAutoTimer ? t.btnAutoPause : t.btnAutoPlay);
+
+      setText(`reader-tag`, t.readerTag);
+      setText(`reader-heading`, t.readerHeading);
+      setText(`btn-tts-play`, t.btnReadAll);
+      setText(`btn-tts-stop`, t.btnStop);
+      setText(`lbl-tts-accent`, t.lblAccent);
+      setText(`lbl-tts-speed`, t.lblSpeed);
+      setText(`reader-hint-text`, t.readerHint);
+      if (!inspectedWord) setText(`inspector-empty`, t.inspectorEmpty);
+      setText(`btn-speak-selected`, t.btnPronounce);
+
+      setText(`quiz-tag`, t.quizTag);
+      setText(`quiz-heading`, t.quizHeading);
+      setText(`lbl-student-id`, t.lblStudentId);
+      setText(`lbl-quiz-pw`, t.lblQuizPw);
+      setText(`btn-unlock-quiz`, t.btnUnlockQuiz);
+      setText(`btn-submit-quiz`, t.btnSubmitQuiz);
+
+      setText(`vault-tag`, t.vaultTag);
+      setText(`vault-heading`, t.vaultHeading);
+      setText(`vault-gate-desc`, t.vaultGateDesc);
+      setText(`lbl-vault-pw`, t.lblVaultPw);
+      setText(`btn-unlock-vault`, t.btnUnlockVault);
+      setText(`btn-vault-lock`, t.btnLockVault);
+      setText(`vkpi1-lbl`, t.vkpi1);
+      setText(`vkpi2-lbl`, t.vkpi2);
+      setText(`vkpi3-lbl`, t.vkpi3);
+      setText(`vkpi4-lbl`, t.vkpi4);
+      setText(`vault-chart-title`, t.vaultChartTitle);
+      setText(`sort-id-btn`, t.sortId);
+      setText(`sort-score-btn`, t.sortScore);
+      setText(`sort-speed-btn`, t.sortSpeed);
+      setText(`btn-export-csv`, `${t.exportCsv}（${nowStamp().slice(0, 10)}）`);
+      var i18nBackup = appState.lang === `en` ? [`💾 Backup`, `📂 Import`] : (/cn|hans|sc/i.test(appState.lang) ? [`💾 备份记录`, `📂 导入备份`] : [`💾 備份紀錄`, `📂 匯入備份`]);
+      zoomLabel();
+      setText(`lbl-backup`, i18nBackup[0]);
+      setText(`lbl-import`, i18nBackup[1]);
+      setText(`btn-clear-vault`, t.clearVault);
+      setText(`th-id`, t.thId);
+      setText(`th-score`, t.thScore);
+      setText(`th-time`, t.thTime);
+      setText(`th-date`, ({ 'en': `Submitted (H:M:S)`, 'zh-CN': `提交时间 (时:分:秒)`, 'zh-Hans': `提交时间 (时:分:秒)` }[appState.lang] || `提交時間 (時:分:秒)`));
+      setText(`th-action`, t.thAction);
+
+      setText(`mascot-hint`, appState.pokeballMode ? t.mascotHintBall : t.mascotHint);
+
+      [`en`, `zh-hk`, `zh-cn`].forEach(function(suffix) {
+        var b = document.getElementById(`lang-${suffix}`);
+        if (b) b.classList.remove(`is-active`);
+      });
+      var activeId = appState.lang === `en` ? `lang-en` : (appState.lang === `zh-HK` ? `lang-zh-hk` : `lang-zh-cn`);
+      var activeBtn = document.getElementById(activeId);
+      if (activeBtn) activeBtn.classList.add(`is-active`);
+    }
+
+    function applyNightModeVisuals() {
+      var root = document.documentElement;
+      if (appState.nightMode) {
+        root.classList.add(`night-mode`);
+      } else {
+        root.classList.remove(`night-mode`);
+      }
+      var badge = document.getElementById(`ui-lighting-badge`);
+      var pill = document.getElementById(`mascot-mode-pill`);
+      if (badge) badge.textContent = appState.nightMode ? `🌙 NIGHT MODE` : `☀️ DAY MODE`;
+      if (pill) pill.textContent = appState.nightMode ? `NIGHT` : `DAY`;
+      renderRpgScene();
+    }
+
+    function toggleDayNight() {
+      appState.nightMode = !appState.nightMode;
+      applyNightModeVisuals();
+      persistState();
+    }
+
+    /* ============================================================
+       5. GBA RPG TIMELINE STORY
+       ============================================================ */
+    function zoomLabel() {
+      var open = document.getElementById(`sec-rpg`).classList.contains(`is-zoomed`);
+      var t = { 'en': [`🔍 Zoom In`, `✕ Close`], 'zh-CN': [`🔍 放大`, `✕ 关闭`] }[appState.lang] || [`🔍 放大`, `✕ 關閉`];
+      document.getElementById(`btn-rpg-zoom`).textContent = t[open ? 1 : 0];
+    }
+
+    function toggleRpgZoom() {
+      var open = document.getElementById(`sec-rpg`).classList.toggle(`is-zoomed`);
+      document.body.classList.toggle(`rpg-zoom-open`, open);
+      zoomLabel();
+    }
+
+    // 放大時：Esc 關閉，左右方向鍵換章
+    document.addEventListener(`keydown`, function(e) {
+      if (!document.body.classList.contains(`rpg-zoom-open`)) return;
+      if (e.key === `Escape`) toggleRpgZoom();
+      if (e.key === `ArrowRight`) stepRpgChapter(1);
+      if (e.key === `ArrowLeft`) stepRpgChapter(-1);
+    });
+
+    function selectRpgChapter(idx) {
+      appState.rpgChapter = Math.max(0, Math.min(7, idx));
+      for (var i = 0; i < 8; i++) {
+        var btn = document.getElementById(`chap-btn-${i}`);
+        if (btn) btn.classList.toggle(`is-active`, i === appState.rpgChapter);
+      }
+      var step = document.getElementById(`rpg-step-indicator`);
+      if (step) step.textContent = `${appState.rpgChapter + 1} / 8`;
+      renderRpgScene();
+      renderRpgDialogue(true);
+      if (rpgAutoTimer) {
+        clearInterval(rpgAutoTimer);
+        rpgAutoTimer = setInterval(function() { stepRpgChapter(1); }, 40000);
+      }
+      persistState();
+    }
+
+    function stepRpgChapter(delta) {
+      var next = (appState.rpgChapter + delta + 8) % 8;
+      selectRpgChapter(next);
+    }
+
+    function toggleRpgAuto() {
+      var t = I18N[appState.lang] || I18N[`en`];
+      var btn = document.getElementById(`btn-rpg-auto`);
+      if (rpgAutoTimer) {
+        clearInterval(rpgAutoTimer);
+        rpgAutoTimer = null;
+        if (btn) btn.textContent = t.btnAutoPlay;
+      } else {
+        rpgAutoTimer = setInterval(function() {
+          stepRpgChapter(1);
+        }, 40000);
+        if (btn) btn.textContent = t.btnAutoPause;
+      }
+    }
+
+    function renderRpgDialogue(animate) {
+      var ch = RPG_CHAPTERS[appState.rpgChapter] || RPG_CHAPTERS[0];
+      var speakerEl = document.getElementById(`rpg-speaker`);
+      var textEl = document.getElementById(`rpg-dialogue-text`);
+      if (!speakerEl || !textEl) return;
+
+      speakerEl.textContent = ch.speaker[appState.lang] || ch.speaker[`en`];
+      var fullText = ch.text[appState.lang] || ch.text[`en`];
+
+      if (rpgTypeTimer) {
+        clearInterval(rpgTypeTimer);
+        rpgTypeTimer = null;
+      }
+
+      if (!animate || window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) {
+        textEl.textContent = fullText;
+        return;
+      }
+
+      var pos = 0;
+      textEl.textContent = ``;
+      rpgTypeTimer = setInterval(function() {
+        pos += 2;
+        textEl.textContent = fullText.slice(0, pos);
+        if (pos >= fullText.length) {
+          clearInterval(rpgTypeTimer);
+          rpgTypeTimer = null;
+        }
+      }, 22);
+    }
+
+    // SVG 動畫；使用者設定「減少動態效果」時不播放
+    function move(values, dur, type) {
+      if (window.matchMedia(`(prefers-reduced-motion: reduce)`).matches) return ``;
+      return `<animateTransform attributeName="transform" type="${type || `translate`}" values="${values}" dur="${dur}s" repeatCount="indefinite" additive="sum"/>`;
+    }
+
+    function renderRpgScene() {
+      var svg = document.getElementById(`rpg-scene-svg`);
+      if (!svg) return;
+      // 章節對應的場景編號（4–7 為新增場景）
+      var ch = [0, 1, 2, 4, 5, 3, 6, 7][appState.rpgChapter];
+      var stars = appState.nightMode ? `
+        <rect x="30" y="18" width="4" height="4" fill="var(--sun-moon)"/>
+        <rect x="110" y="34" width="4" height="4" fill="var(--sun-moon)"/>
+        <rect x="200" y="14" width="4" height="4" fill="var(--sun-moon)"/>
+        <rect x="310" y="28" width="4" height="4" fill="var(--sun-moon)"/>
+        <rect x="420" y="20" width="4" height="4" fill="var(--sun-moon)"/>
+      ` : `
+        <rect x="64" y="24" width="36" height="10" fill="var(--pokeball-white)"/>
+        <rect x="72" y="16" width="20" height="8" fill="var(--pokeball-white)"/>
+        <rect x="280" y="32" width="44" height="10" fill="var(--pokeball-white)"/>
+      `;
+
+      stars = `<g>${stars}${appState.nightMode ? move(`0,0; 0,3; 0,0`, 1.6) : move(`-24,0; 40,0; -24,0`, 9)}</g>`;
+      var ladderSvg = ``;
+      var propsSvg = ``;
+      var characterX = 126;
+      var characterY = 74;
+      var path = `0,0; 0,0`;
+      var pathDur = 5;
+
+      if (ch === 0) {
+        // Vine Ladder
+        ladderSvg = `
+          <rect x="158" y="96" width="6" height="114" fill="var(--vine-color)"/>
+          <rect x="176" y="96" width="6" height="114" fill="var(--vine-color)"/>
+          <rect x="156" y="112" width="28" height="4" fill="var(--cliff-dark)"/>
+          <rect x="156" y="132" width="28" height="4" fill="var(--cliff-dark)"/>
+          <rect x="156" y="152" width="28" height="4" fill="var(--cliff-dark)"/>
+          <rect x="156" y="172" width="28" height="4" fill="var(--cliff-dark)"/>
+          <rect x="156" y="192" width="28" height="4" fill="var(--cliff-dark)"/>
+        `;
+        propsSvg = `
+          <rect x="220" y="164" width="110" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="275" y="180" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="var(--on-primary-container)">2–3 HRS CLIMB</text>
+        `;
+        characterX = 162;
+        characterY = 166;
+        path = `0,0; 0,-96; 0,0`;
+        pathDur = 7;
+      } else if (ch === 1) {
+        // Steel Ladder + Greenhouse + Goat
+        ladderSvg = `
+          <rect x="154" y="96" width="8" height="114" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="182" y="96" width="8" height="114" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="154" y="110" width="36" height="5" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="1"/>
+          <rect x="154" y="128" width="36" height="5" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="1"/>
+          <rect x="154" y="146" width="36" height="5" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="1"/>
+          <rect x="154" y="164" width="36" height="5" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="1"/>
+          <rect x="154" y="182" width="36" height="5" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="1"/>
+        `;
+        propsSvg = `
+          <!-- Greenhouse -->
+          <rect x="240" y="150" width="96" height="44" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="3"/>
+          <polygon points="240,150 288,128 336,150" fill="var(--primary)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="256" y="170" width="12" height="16" fill="var(--primary)"/>
+          <rect x="282" y="170" width="12" height="16" fill="var(--primary)"/>
+          <rect x="308" y="170" width="12" height="16" fill="var(--primary)"/>
+          <!-- Navel Orange Tree -->
+          <rect x="372" y="164" width="10" height="30" fill="var(--vine-color)"/>
+          <g>${move(`-3 377 166; 3 377 166; -3 377 166`, 2, `rotate`)}
+          <rect x="358" y="136" width="38" height="30" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="366" y="144" width="6" height="6" fill="var(--cat-fur)"/>
+          <rect x="382" y="152" width="6" height="6" fill="var(--cat-fur)"/>
+          </g>
+          <!-- Goat -->
+          <g>${move(`0,0; 0,-10; 0,0; 12,0; 12,-6; 12,0; 0,0`, 2.4)}
+          <rect x="206" y="180" width="20" height="12" fill="var(--pokeball-white)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="222" y="174" width="8" height="8" fill="var(--pokeball-white)" stroke="var(--outline)" stroke-width="2"/>
+          </g>
+        `;
+        characterX = 164;
+        characterY = 164;
+        path = `0,0; 0,-96; 0,0`;
+        pathDur = 4;
+      } else if (ch === 2) {
+        // 4G Tower + Drone + Clinic + Tourists
+        ladderSvg = `
+          <rect x="154" y="96" width="8" height="114" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="182" y="96" width="8" height="114" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="154" y="116" width="36" height="5" fill="var(--steel-color)"/>
+          <rect x="154" y="146" width="36" height="5" fill="var(--steel-color)"/>
+          <rect x="154" y="176" width="36" height="5" fill="var(--steel-color)"/>
+        `;
+        propsSvg = `
+          <!-- 4G Tower on Cliff Top -->
+          <rect x="52" y="42" width="8" height="54" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="44" y="40" width="24" height="6" fill="var(--secondary)"/>
+          <path d="M36 36 Q56 20 76 36" fill="none" stroke="var(--primary-container)" stroke-width="3">${move(`0,0; 0,-8; 0,0`, 1)}</path>
+          <!-- Flying Drone -->
+          <g>
+            <rect x="242" y="54" width="36" height="8" fill="var(--outline)"/>
+            <rect x="234" y="50" width="16" height="3" fill="var(--primary-container)"/>
+            <rect x="270" y="50" width="16" height="3" fill="var(--primary-container)"/>
+            <rect x="252" y="62" width="16" height="14" fill="var(--pokeball-white)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="258" y="65" width="4" height="8" fill="var(--secondary)"/>
+            <rect x="256" y="67" width="8" height="4" fill="var(--secondary)"/>
+            <animateTransform attributeName="transform" type="translate" values="0,0; 18,-6; 0,0" dur="2.4s" repeatCount="indefinite"/>
+          </g>
+          <!-- Clinic & Homestay -->
+          <rect x="260" y="146" width="76" height="48" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="284" y="164" width="28" height="30" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="356" y="148" width="94" height="46" fill="var(--cat-belly)" stroke="var(--outline)" stroke-width="3"/>
+          <text x="403" y="176" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="var(--on-surface)">100K TOURISTS</text>
+          <g>${move(`0,0; 90,0; 0,0`, 6)}
+            <g>${move(`0,0; 0,-4; 0,0`, 0.5)}
+              <circle cx="350" cy="197" r="5" fill="var(--cat-belly)" stroke="var(--outline)" stroke-width="2"/>
+              <rect x="345" y="202" width="10" height="12" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+            </g>
+          </g>
+        `;
+        characterX = 74;
+        characterY = 68;
+        path = `0,0; 62,0; 0,0`;
+      } else {
+        // Relocation Apartments & Agri Industrial Parks
+        ladderSvg = `
+          <rect x="154" y="96" width="8" height="114" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="182" y="96" width="8" height="114" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="154" y="130" width="36" height="5" fill="var(--steel-color)"/>
+          <rect x="154" y="166" width="36" height="5" fill="var(--steel-color)"/>
+        `;
+        propsSvg = `
+          <!-- County Apartments -->
+          <rect x="254" y="92" width="66" height="102" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="264" y="106" width="14" height="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="294" y="106" width="14" height="16" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="264" y="134" width="14" height="16" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="294" y="134" width="14" height="16" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="278" y="164" width="18" height="30" fill="var(--primary)"/>
+          <!-- Modern Agri Park -->
+          <rect x="336" y="138" width="114" height="56" fill="var(--primary)" stroke="var(--outline)" stroke-width="3"/>
+          <rect x="348" y="152" width="90" height="24" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+          <text x="393" y="168" text-anchor="middle" font-family="monospace" font-size="10" font-weight="bold" fill="var(--on-primary-container)">10+ AGRI PARKS</text>
+          <g fill="var(--primary)" stroke="var(--outline)" stroke-width="2">
+            <g>${move(`-8 352 138; 8 352 138; -8 352 138`, 1.8, `rotate`)}<rect x="348" y="124" width="8" height="14"/></g>
+            <g>${move(`8 436 138; -8 436 138; 8 436 138`, 1.8, `rotate`)}<rect x="432" y="124" width="8" height="14"/></g>
+          </g>
+        `;
+        characterX = 196;
+        characterY = 166;
+        path = `0,0; 44,0; 0,0`;
+      }
+
+      if (ch === 4) {
+        ladderSvg = `<rect x="154" y="96" width="8" height="114" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/><rect x="182" y="96" width="8" height="114" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/><rect x="154" y="112" width="36" height="5" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/><rect x="154" y="136" width="36" height="5" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/><rect x="154" y="160" width="36" height="5" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/><rect x="154" y="184" width="36" height="5" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/>`;
+        propsSvg = `<rect x="240" y="152" width="80" height="42" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="2"/><rect x="234" y="140" width="92" height="12" fill="var(--cat-fur)" stroke="var(--outline)" stroke-width="2"/><rect x="270" y="170" width="18" height="24" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/><rect x="344" y="118" width="104" height="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/><text x="396" y="133" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="var(--on-primary-container)">HOMESTAY</text><g>${move(`0,0; 60,0; 0,0`, 5)}<rect x="332" y="166" width="8" height="8" fill="var(--cat-belly)" stroke="var(--outline)" stroke-width="2"/><rect x="330" y="174" width="12" height="14" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/><rect x="331" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/><rect x="338" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/></g><g>${move(`0,0; -50,0; 0,0`, 4)}<rect x="388" y="166" width="8" height="8" fill="var(--cat-belly)" stroke="var(--outline)" stroke-width="2"/><rect x="386" y="174" width="12" height="14" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/><rect x="387" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/><rect x="394" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/></g>`;
+        characterX = 118;
+        characterY = 68;
+        path = `0,0; 0,-6; 0,0`;
+        pathDur = 1;
+      }
+
+      if (ch === 5) {
+        ladderSvg = ``;
+        propsSvg = `<rect x="226" y="100" width="150" height="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/><text x="301" y="115" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="var(--on-primary-container)">84 HOUSEHOLDS</text><rect x="296" y="122" width="8" height="72" fill="var(--vine-color)" stroke="var(--outline)" stroke-width="2"/><rect x="232" y="166" width="130" height="8" fill="var(--vine-color)" stroke="var(--outline)" stroke-width="2"/><rect x="240" y="174" width="8" height="20" fill="var(--vine-color)" stroke="var(--outline)" stroke-width="2"/><rect x="346" y="174" width="8" height="20" fill="var(--vine-color)" stroke="var(--outline)" stroke-width="2"/><g>${move(`0,0; 0,-5; 0,0`, 1.4)}<rect x="262" y="156" width="18" height="10" fill="var(--pokeball-white)" stroke="var(--outline)" stroke-width="2"/></g><g>${move(`0,0; 0,-5; 0,0`, 1.9)}<rect x="318" y="156" width="18" height="10" fill="var(--pokeball-white)" stroke="var(--outline)" stroke-width="2"/></g><g>${move(`0,0; -10,0; 0,0`, 2)}<rect x="382" y="166" width="8" height="8" fill="var(--cat-belly)" stroke="var(--outline)" stroke-width="2"/><rect x="380" y="174" width="12" height="14" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/><rect x="381" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/><rect x="388" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/></g><g>${move(`0,0; 8,0; 0,0`, 2.4)}<rect x="212" y="166" width="8" height="8" fill="var(--cat-belly)" stroke="var(--outline)" stroke-width="2"/><rect x="210" y="174" width="12" height="14" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/><rect x="211" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/><rect x="218" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/></g>`;
+        characterX = 402;
+        characterY = 166;
+        path = `0,0; 20,0; 0,0`;
+        pathDur = 3;
+      }
+
+      if (ch === 6) {
+        ladderSvg = ``;
+        propsSvg = `<rect x="236" y="136" width="110" height="58" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="2"/><rect x="236" y="120" width="30" height="16" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/><rect x="268" y="120" width="30" height="16" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/><rect x="244" y="146" width="94" height="22" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/><text x="291" y="161" text-anchor="middle" font-family="monospace" font-size="11" font-weight="bold" fill="var(--on-primary-container)">AGRI PARK</text><rect x="280" y="172" width="20" height="22" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/><rect x="370" y="180" width="90" height="14" fill="var(--vine-color)" stroke="var(--outline)" stroke-width="2"/><g>${move(`-6,0; 6,0; -6,0`, 2)}<rect x="380" y="166" width="8" height="14" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/></g><g>${move(`6,0; -6,0; 6,0`, 2)}<rect x="412" y="166" width="8" height="14" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/></g><g>${move(`-6,0; 6,0; -6,0`, 2)}<rect x="444" y="166" width="8" height="14" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/></g><g>${move(`0,0; 0,-6; 0,0`, 0.9)}<rect x="352" y="166" width="8" height="8" fill="var(--cat-belly)" stroke="var(--outline)" stroke-width="2"/><rect x="350" y="174" width="12" height="14" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/><rect x="351" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/><rect x="358" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/></g><g>${move(`0,0; 90,0`, 3)}<rect x="120" y="180" width="18" height="14" fill="var(--cat-fur)" stroke="var(--outline)" stroke-width="2"/></g>`;
+        characterX = 196;
+        characterY = 166;
+        path = `0,0; 34,0; 0,0`;
+        pathDur = 4;
+      }
+
+      if (ch === 7) {
+        ladderSvg = `<rect x="154" y="96" width="18" height="114" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/><rect x="170" y="112" width="18" height="98" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/><rect x="186" y="128" width="18" height="82" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/><rect x="202" y="144" width="18" height="66" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/><rect x="218" y="160" width="18" height="50" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/><rect x="234" y="176" width="18" height="34" fill="var(--steel-color)" stroke="var(--outline)" stroke-width="2"/>`;
+        propsSvg = `<rect x="286" y="156" width="54" height="38" fill="var(--tertiary-container)" stroke="var(--outline)" stroke-width="2"/><polygon points="280,156 313,132 346,156" fill="var(--primary)" stroke="var(--outline)" stroke-width="3"/><rect x="384" y="110" width="6" height="84" fill="var(--vine-color)" stroke="var(--outline)" stroke-width="2"/><g>${move(`0,0; 0,4; 0,0`, 0.8)}<rect x="390" y="112" width="40" height="22" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/></g><g>${move(`0,0; 0,-20; 0,0`, 0.9)}<rect x="356" y="166" width="8" height="8" fill="var(--cat-belly)" stroke="var(--outline)" stroke-width="2"/><rect x="354" y="174" width="12" height="14" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"/><rect x="355" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/><rect x="362" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/></g><g>${move(`0,0; 0,-20; 0,0`, 1.2)}<rect x="422" y="166" width="8" height="8" fill="var(--cat-belly)" stroke="var(--outline)" stroke-width="2"/><rect x="420" y="174" width="12" height="14" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/><rect x="421" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/><rect x="428" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/></g><g>${move(`0,0; 0,-14; 0,0`, 0.7)}<rect x="448" y="166" width="8" height="8" fill="var(--cat-belly)" stroke="var(--outline)" stroke-width="2"/><rect x="446" y="174" width="12" height="14" fill="var(--cat-fur)" stroke="var(--outline)" stroke-width="2"/><rect x="447" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/><rect x="454" y="188" width="3" height="6" fill="var(--outline)" stroke="var(--outline)" stroke-width="2"/></g>`;
+        characterX = 100;
+        characterY = 68;
+        path = `0,0; 0,-14; 0,0`;
+        pathDur = 1;
+      }
+
+      if (ch === 4) {
+        // 點讚與金幣向上飄
+        var rise = function(dist, dur, inner) { return `<g>${move(`0,0; 0,-${dist}`, dur)}${inner}</g>`; };
+        var like = function(x, y) { return `<rect x="${x}" y="${y}" width="54" height="20" rx="8" fill="var(--pokeball-white)" stroke="var(--outline)" stroke-width="2"/><text x="${x + 27}" y="${y + 14}" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a56c4">👍 LIKE</text>`; };
+        var coin = function(x, y) { return `<circle cx="${x}" cy="${y}" r="10" fill="#ffcc00" stroke="#7a5200" stroke-width="2.5"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#5c3d00">$</text>`; };
+        propsSvg += rise(40, 2.2, like(92, 56)) + rise(50, 2.8, like(170, 76)) + rise(46, 3.1, like(224, 100))
+          + rise(36, 1.8, coin(154, 72)) + rise(44, 2.4, coin(330, 100)) + rise(52, 3, coin(360, 108)) + rise(40, 2, coin(248, 62));
+      }
+
+      if (ch === 3) {
+        // 村民背著大包衣物、被褥下山
+        var bundle = function(x, y, color) { return `<ellipse cx="${x}" cy="${y}" rx="15" ry="12" fill="${color}" stroke="var(--outline)" stroke-width="2"/><path d="M${x - 14},${y} L${x + 14},${y} M${x},${y - 12} L${x},${y + 12}" stroke="var(--outline)" stroke-width="1.5" fill="none"/><path d="M${x - 6},${y - 17} L${x},${y - 11} L${x + 6},${y - 17}" stroke="var(--outline)" stroke-width="3" fill="none"/>`; };
+        var porter = function(color, delay) { return `<g>${move(`0,0; 0,96; 52,98; 52,98`, 6).replace(`<animateTransform `, `<animateTransform begin="-${delay}s" `)}<rect x="168" y="72" width="8" height="8" fill="var(--cat-belly)"/><rect x="166" y="80" width="12" height="12" fill="var(--secondary)"/><rect x="167" y="92" width="3" height="6" fill="var(--outline)"/><rect x="174" y="92" width="3" height="6" fill="var(--outline)"/>${bundle(156, 80, color)}</g>`; };
+        propsSvg += porter(`#c98b3c`, 0) + porter(`#4f7fbf`, 3)
+          + bundle(214, 184, `#c98b3c`) + bundle(240, 184, `#b5524a`) + bundle(227, 165, `#4f7fbf`);
+      }
+
+      // 共用小圖案
+      var box = function(x, y, w, h, c) { return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="var(--outline)" stroke-width="1.5"/>`; };
+      var dot = function(x, y, r, c) { return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="var(--outline)" stroke-width="1"/>`; };
+      var label = function(x, y, t, size, color) { return `<text x="${x}" y="${y}" text-anchor="middle" font-family="monospace" font-size="${size}" font-weight="bold" fill="${color}">${t}</text>`; };
+      var anim = function(values, dur, inner, type) { return `<g>${move(values, dur, type)}${inner}</g>`; };
+      var person = function(x, y, c) { return dot(x + 6, y + 5, 5, `#ffe0bd`) + box(x, y + 10, 12, 13, c) + box(x + 1, y + 23, 3, 7, `#222`) + box(x + 8, y + 23, 3, 7, `#222`); };
+
+      if (ch === 1) {
+        var sanqi = function(x, y) { return box(x, y - 9, 2, 9, `#2e7d32`) + `<ellipse cx="${x - 3}" cy="${y - 7}" rx="5" ry="2.5" fill="#43a047"/><ellipse cx="${x + 5}" cy="${y - 7}" rx="5" ry="2.5" fill="#43a047"/>` + dot(x - 2, y - 12, 2.5, `#e53935`) + dot(x + 1, y - 15, 2.5, `#e53935`) + dot(x + 4, y - 12, 2.5, `#fff`); };
+        var tree = function(x, y) { return box(x - 3, y - 20, 6, 20, `#7a5230`) + anim(`-3 ${x} ${y - 18}; 3 ${x} ${y - 18}; -3 ${x} ${y - 18}`, 2, dot(x, y - 33, 18, `#2e7d32`) + dot(x - 8, y - 36, 4, `#ff9800`) + dot(x + 6, y - 40, 4, `#ff9800`) + dot(x + 8, y - 27, 4, `#ff9800`) + dot(x - 3, y - 25, 4, `#ff9800`), `rotate`); };
+        var goat = function(x, y, d) { return anim(`0,0; 6,-5; 0,0`, d, box(x, y, 17, 9, `#d7b98e`) + box(x + 14, y - 6, 8, 8, `#d7b98e`) + `<path d="M${x + 16},${y - 6} l-3,-6 M${x + 20},${y - 6} l2,-6" stroke="#5d4037" stroke-width="2"/>` + box(x + 2, y + 9, 2, 6, `#5d4037`) + box(x + 13, y + 9, 2, 6, `#5d4037`)); };
+        var sheep = function(x, y, d) { return anim(`0,0; -5,0; 0,0`, d, box(x + 3, y + 7, 2, 7, `#333`) + box(x + 14, y + 7, 2, 7, `#333`) + dot(x + 5, y + 3, 7, `#fff`) + dot(x + 13, y + 2, 7, `#fff`) + dot(x + 9, y + 6, 7, `#fff`) + dot(x + 20, y + 1, 4.5, `#444`)); };
+        var house = function(x) { return `<path d="M${x},176 L${x},142 Q${x + 34},112 ${x + 68},142 L${x + 68},176 Z" fill="rgba(220,245,255,.9)" stroke="var(--outline)" stroke-width="2.5"/>` + [14, 34, 54].map(function(d) { return sanqi(x + d, 174); }).join(``); };
+        propsSvg = tree(372, 180) + tree(412, 172) + tree(452, 182) + tree(350, 164) + tree(434, 150)
+          + house(196) + house(268)
+          + box(218, 108, 98, 18, `#ffcc00`) + label(267, 121, `GREENHOUSES`, 12, `#222`)
+          + [62, 80, 98, 116, 134].map(function(x) { return sanqi(x, 96); }).join(``)
+          + [18, 40, 62, 84, 106, 128].map(function(x) { return sanqi(x, 126) + sanqi(x + 10, 154); }).join(``)
+          + goat(12, 196, 2.2) + goat(52, 199, 2.8) + goat(198, 184, 2.4) + goat(246, 188, 3) + goat(330, 186, 2)
+          + sheep(96, 196, 3.2) + sheep(282, 186, 2.6) + sheep(376, 188, 3.4) + sheep(432, 186, 2.9);
+      }
+
+      if (ch === 2) {
+        var tourist = function(x, y, c) { return person(x, y, c) + box(x + 1, y + 2.5, 10, 3, `#111`) + box(x - 3, y, 18, 2.5, `#f5deb3`) + box(x + 1, y - 5, 10, 5, `#f5deb3`); };
+        var colors = [`#1e88e5`, `#43a047`, `#8e24aa`, `#00897b`, `#ec407a`];
+        var row = function(x0, y, n, shift) { var out = ``; for (var i = 0; i < n; i++) out += anim(`0,0; 0,-3; 0,0`, 0.5 + (i % 3) * 0.1, tourist(x0 + i * 23, y, colors[(i + shift) % 5])); return out; };
+        var cut = propsSvg.indexOf(`<!-- Clinic`);
+        propsSvg = propsSvg.slice(0, cut)
+          + box(268, 112, 190, 22, `#ffcc00`) + label(363, 127, `~100,000 TOURISTS · 2019`, 11, `#222`)
+          + anim(`6,0; -6,0; 6,0`, 4, row(232, 138, 10, 2) + row(222, 156, 10, 0) + row(234, 176, 10, 3)
+            + tourist(202, 174, `#ffcc00`) + box(195, 140, 3, 52, `#5d4037`) + `<path d="M195,140 L166,148 L195,157 Z" fill="#e53935" stroke="var(--outline)" stroke-width="1.5"/>` + label(184, 151, `TOUR`, 7, `#fff`));
+      }
+
+      if (ch === 5) {
+        // 天平：紅衣＝貧困戶，橘衣＝較富裕居民
+        var side = function(x, color, rich, dyValues) {
+          var people = ``;
+          for (var i = 0; i < 4; i++) {
+            var px = x - 44 + i * 25;
+            people += person(px, 130, color) + (rich ? dot(px + 13, 143, 6, `#ffd600`) + label(px + 13, 146.5, `$`, 10, `#5c3d00`) : ``);
+          }
+          return anim(dyValues, 3, `<path d="M${x},92 L${x - 52},160 M${x},92 L${x + 52},160" stroke="var(--outline)" stroke-width="1.5" fill="none"/>` + box(x - 56, 160, 112, 7, `#8d99ae`) + people);
+        };
+        ladderSvg = ``;
+        propsSvg = box(306, 92, 8, 100, `#8d99ae`) + box(280, 190, 60, 8, `#8d99ae`)
+          + anim(`5 310 92; -3 310 92; 5 310 92`, 3, box(208, 89, 204, 6, `#7a5230`), `rotate`) + dot(310, 92, 7, `#ffcc00`)
+          + side(214, `var(--secondary)`, false, `0,-8; 0,5; 0,-8`)
+          + side(406, `var(--cat-fur)`, true, `0,8; 0,-5; 0,8`)
+          + box(156, 184, 116, 18, `#ffffff`) + label(214, 196, `84 POOR HOUSEHOLDS`, 9, `#b71c1c`)
+          + box(360, 184, 92, 18, `#ffffff`) + label(406, 196, `BETTER-OFF $`, 10, `#a34f00`);
+        characterX = -2000;
+        path = `0,0; 0,0`;
+      }
+
+      if (ch === 6) {
+        // 新居、技能培訓、產業園工作、勞務輸出、補貼
+        ladderSvg = ``;
+        var p = box(0, 60, 94, 134, `#f4efe2`) + label(58, 75, `NEW HOMES`, 11, `#222`);
+        for (var wy = 82; wy < 150; wy += 22) for (var wx = 10; wx < 80; wx += 28) p += box(wx, wy, 18, 14, `#ffd966`);
+        p += person(18, 165, `#1e88e5`) + person(64, 165, `var(--secondary)`) + anim(`0,0; 20,0; 20,0; 0,0`, 2, dot(34, 180, 7, `#ffd600`) + label(34, 184, `$`, 10, `#5c3d00`))
+          + box(14, 146, 64, 15, `#fff`) + label(46, 157, `SUBSIDY`, 10, `#222`);
+        p += box(100, 100, 114, 94, `#fff3d6`) + box(100, 84, 114, 18, `#1e88e5`) + label(157, 97, `SKILLS TRAINING`, 10, `#fff`)
+          + box(110, 110, 70, 34, `#2e5d46`) + label(145, 130, `A B C 1 2 3`, 9, `#fff`) + person(188, 122, `#8e24aa`)
+          + anim(`0 190 136; -25 190 136; 0 190 136`, 1.6, `<path d="M190,136 L172,126" stroke="#5d4037" stroke-width="2.5"/>`, `rotate`);
+        [110, 144, 178].forEach(function(x, i) { p += anim(`0,0; 0,-3; 0,0`, 1 + i * 0.3, person(x + 4, 154, `var(--secondary)`)) + box(x, 172, 24, 6, `#a1745b`); });
+        p += box(220, 84, 122, 18, `#ffcc00`) + label(281, 97, `AGRI PARK · JOBS`, 10, `#222`)
+          + `<path d="M224,166 L224,130 Q281,96 338,130 L338,166 Z" fill="rgba(220,245,255,.9)" stroke="var(--outline)" stroke-width="2.5"/>`;
+        [236, 256, 276, 296, 316].forEach(function(x) { p += dot(x, 160, 7, `#43a047`) + dot(x + 3, 156, 3, `#e53935`); });
+        p += anim(`0,0; 0,5; 0,0`, 0.8, person(238, 164, `var(--secondary)`)) + anim(`0,0; 46,0; 0,0`, 4, person(268, 164, `var(--secondary)`) + box(281, 176, 16, 11, `#ff9800`));
+        var bus = box(356, 130, 110, 50, `#43a047`) + label(411, 172, `LABOUR EXPORT`, 10, `#fff`);
+        [364, 389, 414, 439].forEach(function(x) { bus += box(x, 137, 20, 20, `#d9f0ff`) + dot(x + 10, 146, 5, `#ffe0bd`) + box(x + 4, 151, 12, 6, `var(--secondary)`); });
+        bus += dot(376, 182, 9, `#222`) + dot(446, 182, 9, `#222`);
+        propsSvg = p + anim(`0,0; 14,0; 0,0`, 3, bus);
+        characterX = -2000;
+        path = `0,0; 0,0`;
+      }
+
+      // 第 4–8 章（場景 3–7）都有 4G 基站
+      if (ch >= 3) {
+        var ty = ch === 6 ? -20 : 0;
+        propsSvg += `<g transform="translate(${ch === 6 ? -36 : 0}, ${ty})">` + box(52, 42, 8, 54, `var(--steel-color)`) + box(44, 40, 24, 6, `var(--secondary)`)
+          + box(62, 54, 22, 15, `#fff`) + label(73, 65, `4G`, 10, `#1a56c4`)
+          + anim(`0,0; 0,-4; 0,0`, 1, `<path d="M36,36 Q56,20 76,36" fill="none" stroke="#ffcc00" stroke-width="3"/>`) + `</g>`;
+      }
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--sky-top)"/>
+            <stop offset="100%" stop-color="var(--sky-bottom)"/>
+          </linearGradient>
+        </defs>
+        <rect width="480" height="220" fill="url(#skyGrad)"/>
+        <circle cx="410" cy="44" r="20" fill="var(--sun-moon)" stroke="var(--outline)" stroke-width="3"/>
+        ${stars}
+        <!-- Far & Near Mountains -->
+        <polygon points="0,196 130,84 260,196" fill="var(--mountain-far)"/>
+        <polygon points="180,196 340,70 480,196" fill="var(--mountain-near)"/>
+        <!-- Cliff Terrace Left -->
+        <rect x="0" y="96" width="154" height="100" fill="var(--cliff-rock)" stroke="var(--outline)" stroke-width="3"/>
+        <rect x="0" y="96" width="154" height="12" fill="var(--primary)"/>
+        <!-- Village Old House on Terrace -->
+        <rect x="16" y="64" width="44" height="32" fill="var(--cat-belly)" stroke="var(--outline)" stroke-width="3"/>
+        <polygon points="10,64 38,44 66,64" fill="var(--cliff-dark)" stroke="var(--outline)" stroke-width="3"/>
+        <!-- Ground Valley -->
+        <rect x="0" y="194" width="480" height="26" fill="var(--primary)" stroke="var(--outline)" stroke-width="3"/>
+        ${ladderSvg}
+        ${propsSvg}
+        <!-- Pixel Villager Mose Dati -->
+        <g transform="translate(${characterX}, ${characterY})">
+          ${move(path, pathDur)}
+          <g>${move(`0,0; 0,-2; 0,0`, 0.5)}
+          <rect x="2" y="0" width="12" height="10" fill="var(--cat-belly)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="2" y="0" width="12" height="3" fill="var(--outline)"/>
+          <rect x="4" y="4" width="2" height="2" fill="var(--outline)"/>
+          <rect x="10" y="4" width="2" height="2" fill="var(--outline)"/>
+          <rect x="1" y="10" width="14" height="12" fill="var(--secondary)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="3" y="22" width="4" height="6" fill="var(--outline)">${move(`0,0; 0,-4; 0,0; 0,0; 0,0`, 0.6)}</rect>
+          <rect x="9" y="22" width="4" height="6" fill="var(--outline)">${move(`0,0; 0,0; 0,0; 0,-4; 0,0`, 0.6)}</rect>
+          </g>
+        </g>
+      `;
+    }
+
+    /* ============================================================
+       6. INTERACTIVE ARTICLE READER & LOCAL TTS ENGINE
+       ============================================================ */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function tokenizeParagraph(text) {
+      var parts = text.split(/([A-Za-z0-9']+)/g);
+      return parts.map(function(part) {
+        if (/^[A-Za-z]+(?:'[A-Za-z]+)?$/.test(part)) {
+          var clean = part.toLowerCase().replace(/[^a-z]/g, ``);
+          var hasGloss = Boolean(GLOSSARY[clean]);
+          var cls = hasGloss ? `word-token has-gloss` : `word-token`;
+          return `<span class="${cls}" tabindex="0" data-word="${escapeHtml(part)}" data-key="${clean}">${escapeHtml(part)}</span>`;
+        }
+        return escapeHtml(part);
+      }).join(``);
+    }
+
+    function renderArticle() {
+      var container = document.getElementById(`article-reader`);
+      if (!container) return;
+
+      container.innerHTML = ARTICLE_PARAGRAPHS.map(function(p) {
+        return `
+          <div id="para-${p.id}" class="para-card">
+            <button type="button" class="para-num" onclick="speakParagraph(${p.id})" title="Read paragraph ${p.id}">¶${p.id}</button>
+            <p class="para-body" lang="en">${tokenizeParagraph(p.text)}</p>
+          </div>
+        `;
+      }).join(``);
+
+      // Attach hover, click/focus, and double-click audio handlers safely
+      container.addEventListener(`mouseover`, function(e) {
+        var tok = e.target.closest(`.word-token`);
+        if (!tok) return;
+        showTooltipForToken(tok, e.clientX, e.clientY);
+      });
+      container.addEventListener(`mouseout`, function(e) {
+        var tok = e.target.closest(`.word-token`);
+        if (tok) hideTooltip();
+      });
+      container.addEventListener(`click`, function(e) {
+        var tok = e.target.closest(`.word-token`);
+        if (!tok) return;
+        inspectToken(tok);
+      });
+      container.addEventListener(`dblclick`, function(e) {
+        var tok = e.target.closest(`.word-token`);
+        if (!tok) return;
+        var w = tok.dataset.word;
+        inspectToken(tok);
+        speakWord(w, tok);
+      });
+      container.addEventListener(`keydown`, function(e) {
+        if (e.key === `Enter` || e.key === ` `) {
+          var tok = e.target.closest(`.word-token`);
+          if (tok) {
+            e.preventDefault();
+            inspectToken(tok);
+            speakWord(tok.dataset.word, tok);
+          }
+        }
+      });
+    }
+
+    function showTooltipForToken(tok, cx, cy) {
+      var tt = document.getElementById(`bilingual-tooltip`);
+      if (!tt) return;
+      var word = tok.dataset.word || ``;
+      var key = tok.dataset.key || ``;
+      var entry = GLOSSARY[key] || EXTRA_WORDS[key];
+
+      document.getElementById(`tt-en`).textContent = word;
+      if (entry) {
+        var zh = appState.lang === `zh-CN` ? entry.sc : entry.hk;
+        document.getElementById(`tt-zh`).textContent = `${entry.pos} ${zh}`;
+        document.getElementById(`tt-sub`).textContent = `繁: ${entry.hk} · 简: ${entry.sc} · Double-click 🔊`;
+      } else {
+        document.getElementById(`tt-zh`).textContent = `English Word · 英文詞彙`;
+        document.getElementById(`tt-sub`).textContent = `Double-click for local TTS audio 🔊`;
+      }
+
+      var left = Math.min(window.innerWidth - 295, Math.max(12, cx + 12));
+      var top = Math.min(window.innerHeight - 110, Math.max(12, cy + 16));
+      tt.style.left = `${left}px`;
+      tt.style.top = `${top}px`;
+      tt.classList.add(`is-visible`);
+    }
+
+    function hideTooltip() {
+      var tt = document.getElementById(`bilingual-tooltip`);
+      if (tt) tt.classList.remove(`is-visible`);
+    }
+
+    function inspectToken(tok) {
+      var word = tok.dataset.word || ``;
+      var key = tok.dataset.key || ``;
+      inspectedWord = word;
+      var entry = GLOSSARY[key] || EXTRA_WORDS[key];
+      var box = document.getElementById(`inspector-content`);
+      var btn = document.getElementById(`btn-speak-selected`);
+      if (btn) btn.disabled = !word;
+
+      if (box) {
+        if (entry) {
+          box.innerHTML = `<strong>${escapeHtml(word)}</strong> <span style="color:var(--tertiary);">${entry.pos ? `(${entry.pos})` : ``}</span> — 繁體: <strong>${entry.hk}</strong> · 簡體: <strong>${entry.sc}</strong>`;
+        } else {
+          box.innerHTML = `<strong>${escapeHtml(word)}</strong> — Click <em>Pronounce</em> or double-click word to hear native audio.`;
+        }
+      }
+    }
+
+    function speakInspectedWord() {
+      if (inspectedWord) speakWord(inspectedWord, null);
+    }
+
+    function pickLocalVoice(region) {
+      if (!(`speechSynthesis` in window)) return null;
+      var voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+
+      var exact = voices.find(function(v) { return v.lang === region; });
+      if (exact) return exact;
+
+      var prefix = region.split(`-`)[0];
+      if (region === `zh-HK`) {
+        var hk = voices.find(function(v) { return v.lang.indexOf(`zh-HK`) === 0 || v.lang.indexOf(`zh-TW`) === 0 || v.lang.indexOf(`zh`) === 0; });
+        if (hk) return hk;
+      }
+      var byPrefix = voices.find(function(v) { return v.lang.indexOf(prefix) === 0; });
+      return byPrefix || voices[0];
+    }
+
+    // 每次開始或停止朗讀都換一個編號，舊朗讀的回呼就會失效
+    var ttsSession = 0;
+
+    function speakText(text, forceRegion, onDone) {
+      if (!(`speechSynthesis` in window)) return;
+      var session = ++ttsSession;
+      window.speechSynthesis.cancel();
+      var utter = new SpeechSynthesisUtterance(text);
+      var region = forceRegion || appState.voiceRegion || `en-US`;
+      utter.lang = region;
+      utter.rate = appState.ttsSpeed || 1.0;
+      var voice = pickLocalVoice(region);
+      if (voice) utter.voice = voice;
+      if (typeof onDone === `function`) {
+        var done = function() { if (session === ttsSession) onDone(); };
+        utter.onend = done;
+        utter.onerror = done;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakWord(word, tokEl) {
+      var enRegion = appState.voiceRegion.indexOf(`en`) === 0 ? appState.voiceRegion : `en-US`;
+      if (tokEl) {
+        tokEl.classList.add(`is-spoken`);
+        setTimeout(function() { tokEl.classList.remove(`is-spoken`); }, 800);
+      }
+      clearSpeakingParagraphs();
+      speakText(word, enRegion);
+    }
+
+    function speakParagraph(paraId) {
+      var p = ARTICLE_PARAGRAPHS.find(function(item) { return item.id === paraId; });
+      if (!p) return;
+      clearSpeakingParagraphs();
+      var card = document.getElementById(`para-${paraId}`);
+      if (card) card.classList.add(`is-speaking`);
+      speakText(p.text, appState.voiceRegion.indexOf(`en`) === 0 ? appState.voiceRegion : `en-US`, function() {
+        if (card) card.classList.remove(`is-speaking`);
+      });
+    }
+
+    function speakFullArticle() {
+      var idx = 0;
+      function nextPara() {
+        clearSpeakingParagraphs();
+        if (idx >= ARTICLE_PARAGRAPHS.length) return;
+        var p = ARTICLE_PARAGRAPHS[idx];
+        idx += 1;
+        var card = document.getElementById(`para-${p.id}`);
+        if (card) {
+          card.classList.add(`is-speaking`);
+          card.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+        }
+        speakText(p.text, appState.voiceRegion.indexOf(`en`) === 0 ? appState.voiceRegion : `en-US`, nextPara);
+      }
+      nextPara();
+    }
+
+    function stopSpeech() {
+      ttsSession += 1;
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearSpeakingParagraphs();
+    }
+
+    function clearSpeakingParagraphs() {
+      document.querySelectorAll(`.para-card.is-speaking`).forEach(function(el) {
+        el.classList.remove(`is-speaking`);
+      });
+    }
+
+    function onVoiceRegionChange(val) {
+      appState.voiceRegion = val;
+      persistState();
+    }
+
+    function onSpeedSliderChange(val) {
+      var num = parseFloat(val) || 1.0;
+      appState.ttsSpeed = num;
+      var badge = document.getElementById(`tts-speed-val`);
+      if (badge) badge.textContent = `${num.toFixed(2)}x`;
+      persistState();
+    }
+
+    function jumpToParagraph(paraNum) {
+      var el = document.getElementById(`para-${paraNum}`);
+      if (!el) return;
+      document.querySelectorAll(`.para-card.is-highlighted`).forEach(function(c) {
+        c.classList.remove(`is-highlighted`);
+      });
+      el.classList.add(`is-highlighted`);
+      el.scrollIntoView({ behavior: `smooth`, block: `center` });
+      var readerSec = document.getElementById(`sec-reader`);
+      if (readerSec) readerSec.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+    }
+
+    /* ============================================================
+       7. QUIZ (10 Qs + 2 OPEN Qs, 15-MIN TIMER, CLASS PASSWORD)
+       ============================================================ */
+    function formatMMSS(sec) {
+      var s = Math.max(0, Math.floor(sec));
+      var m = Math.floor(s / 60);
+      var rem = s % 60;
+      return `${String(m).padStart(2, `0`)}:${String(rem).padStart(2, `0`)}`;
+    }
+
+    function setQuizMsg(text, kind) {
+      var box = document.getElementById(`quiz-inline-msg`);
+      if (!box) return;
+      box.className = `inline-msg is-visible inline-msg--${kind}`;
+      box.textContent = text;
+    }
+
+    function findSubmissionByStudent(sid) {
+      var clean = String(sid || ``).trim().toLowerCase();
+      if (!clean) return null;
+      return appState.submissions.find(function(sub) {
+        return String(sub.studentId).trim().toLowerCase() === clean;
+      }) || null;
+    }
+
+    function onStudentFieldChange() {
+      var sidEl = document.getElementById(`input-student-id`);
+      var pwEl = document.getElementById(`input-quiz-pw`);
+      appState.draft.studentId = sidEl ? sidEl.value : ``;
+      appState.draft.quizPassword = pwEl ? pwEl.value : ``;
+      persistState();
+    }
+
+    // 學號只保留數字（全形數字自動轉半形），兩個輸入框同步
+    function syncStudentId(source) {
+      var id = source.value.normalize(`NFKC`).replace(/[^0-9]/g, ``);
+      document.getElementById(`input-student-id`).value = id;
+      document.getElementById(`mascot-student-id`).value = id;
+      onStudentFieldChange();
+    }
+
+    function mascotLogin() {
+      var input = document.getElementById(`mascot-student-id`);
+      if (!input.value) { input.focus(); return; }
+      syncStudentId(input);
+      storeInPokeball();
+      var pw = document.getElementById(`input-quiz-pw`);
+      pw.scrollIntoView({ block: `center`, behavior: `smooth` });
+      pw.focus({ preventScroll: true });
+      // 密碼已填好或已交卷時，直接解鎖
+      if (pw.value || findSubmissionByStudent(input.value)) unlockQuiz();
+    }
+
+    function hashText(text) {
+      var x = 2166136261;
+      for (var i = 0; i < text.length; i++) x = Math.imul(x ^ text.charCodeAt(i), 16777619) >>> 0;
+      return x;
+    }
+
+    // 每天自動換一組 6 位數密碼
+    function todayCode() {
+      // 本次課堂的指定密碼，期限內只認這一組
+      if (nowStamp().slice(0, 10) <= `2026-12-26`) return String.fromCharCode(49, 50, 50, 54);
+      return String(hashText(`9b25519f7bda4af615156b6e` + nowStamp().slice(0, 10) + `9b25519f7bda4af615156b6e`) % 1000000).padStart(6, `0`);
+    }
+
+    function isClassCode(pw) {
+      return pw === todayCode();
+    }
+
+    async function unlockQuiz() {
+      if (!(await syncTime())) { setQuizMsg(NO_TIME_MSG, `error`); return; }
+      var sidEl = document.getElementById(`input-student-id`);
+      var pwEl = document.getElementById(`input-quiz-pw`);
+      var sid = sidEl ? sidEl.value.trim() : ``;
+      var pw = pwEl ? pwEl.value.trim() : ``;
+
+      if (!sid) {
+        setQuizMsg(`Please enter your Student ID first. / 請先輸入學生編號。`, `error`);
+        return;
+      }
+
+      var existing = findSubmissionByStudent(sid);
+      if (existing) {
+        appState.draft.unlocked = true;
+        renderQuiz();
+        setQuizMsg(`Student ID "${sid}" has already submitted (${existing.scorePct}%, ${existing.timeUsedText}). Showing graded review below. / 該學生編號已提交，顯示批改紀錄。`, `info`);
+        return;
+      }
+
+      if (!isClassCode(pw)) {
+        setQuizMsg(`Incorrect class password. / 測驗密碼不正確。`, `error`);
+        return;
+      }
+
+      loadDraft(sid);
+      appState.draft.studentId = sid;
+      appState.draft.quizPassword = pw;
+      appState.draft.unlocked = true;
+      if (!appState.draft.startedAtMs) {
+        appState.draft.startedAtMs = Date.now();
+        appState.draft.remainingSeconds = 900;
+      }
+      startQuizTimer();
+      renderQuiz();
+      setQuizMsg(`Quiz unlocked for ${sid}! 15-minute timer running. / 測驗已解鎖，15分鐘計時開始！`, `success`);
+      persistState();
+    }
+
+    function startQuizTimer() {
+      if (quizTimerInterval) clearInterval(quizTimerInterval);
+      var timerEl = document.getElementById(`quiz-timer`);
+      if (timerEl) timerEl.textContent = `⏱ ${formatMMSS(appState.draft.remainingSeconds)}`;
+
+      quizTimerInterval = setInterval(function() {
+        if (!appState.draft.unlocked || findSubmissionByStudent(appState.draft.studentId)) {
+          clearInterval(quizTimerInterval);
+          return;
+        }
+        // 電腦休眠或頁面凍結，同樣按離開處理
+        var gap = nowMs() - appState.draft.lastSeen;
+        if (gap >= 10000) applyAway(appState.draft);
+        else {
+          appState.draft.lastSeen = nowMs();
+          appState.draft.remainingSeconds = Math.max(0, appState.draft.remainingSeconds - 1);
+        }
+        saveDraft();
+        if (timerEl) {
+          timerEl.textContent = `⏱ ${formatMMSS(appState.draft.remainingSeconds)}`;
+          timerEl.classList.toggle(`is-urgent`, appState.draft.remainingSeconds <= 120);
+        }
+        if (appState.draft.remainingSeconds % 10 === 0) {
+          persistState();
+        }
+        if (appState.draft.remainingSeconds === 0) {
+          clearInterval(quizTimerInterval);
+          submitQuiz(true);
+        }
+      }, 1000);
+    }
+
+    function onMcAnswerChange(qId, optKey) {
+      appState.draft.answers[qId] = optKey;
+      updateQuizProgressNote();
+      persistState();
+    }
+
+    function onBlankAnswerChange(qId, val) {
+      appState.draft.answers[qId] = val;
+      updateQuizProgressNote();
+      persistState();
+    }
+
+    function onOpenAnswerChange(openId, val) {
+      appState.draft[openId] = val;
+      updateQuizProgressNote();
+      persistState();
+    }
+
+    function updateQuizProgressNote() {
+      var noteEl = document.getElementById(`quiz-progress-note`);
+      if (!noteEl) return;
+      var qCount = 0;
+      QUIZ_QUESTIONS.forEach(function(q) {
+        var v = appState.draft.answers[q.id];
+        if (v && String(v).trim().length > 0) qCount += 1;
+      });
+      var oCount = 0;
+      if (appState.draft.open1 && appState.draft.open1.trim().length > 0) oCount += 1;
+      if (appState.draft.open2 && appState.draft.open2.trim().length > 0) oCount += 1;
+      noteEl.textContent = `Answered: ${qCount} / 10 MC+Blank · ${oCount} / 2 Open`;
+    }
+
+    function renderQuiz() {
+      var container = document.getElementById(`quiz-questions-container`);
+      var submitBtn = document.getElementById(`btn-submit-quiz`);
+      var timerEl = document.getElementById(`quiz-timer`);
+      if (!container) return;
+
+      var t = I18N[appState.lang] || I18N[`en`];
+      var existing = findSubmissionByStudent(appState.draft.studentId);
+      var isLocked = !appState.draft.unlocked && !existing;
+      var isSubmitted = Boolean(existing);
+
+      if (timerEl) {
+        if (existing) {
+          timerEl.textContent = `✅ ${existing.timeUsedText}`;
+          timerEl.classList.remove(`is-urgent`);
+        } else {
+          timerEl.textContent = `⏱ ${formatMMSS(appState.draft.remainingSeconds)}`;
+        }
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = isLocked || isSubmitted;
+      }
+
+      if (isLocked) {
+        container.innerHTML = `<div class="q-card"><strong>🔒 請輸入學生編號及本課密碼，然後點擊「開始／解鎖測驗」。<br>Enter Student ID and the class password above, then click Start / Unlock to begin the 10-question assessment and 2 open questions.</strong></div>`;
+        updateQuizProgressNote();
+        return;
+      }
+
+      var answersSource = existing ? existing.answers : appState.draft.answers;
+      var open1Val = existing ? existing.open1 : (appState.draft.open1 || ``);
+      var open2Val = existing ? existing.open2 : (appState.draft.open2 || ``);
+
+      var html = QUIZ_QUESTIONS.map(function(q) {
+        var userVal = answersSource[q.id] || ``;
+        var statusClass = ``;
+        var feedbackHtml = ``;
+
+        if (existing) {
+          var detail = existing.details.find(function(d) { return d.id === q.id; });
+          var ok = detail ? detail.correct : false;
+          statusClass = ok ? `is-correct` : `is-wrong`;
+          var rightTxt = q.type === `mc` ? q.answer : q.displayAnswer;
+          feedbackHtml = `
+            <div class="q-feedback">
+              <span>${ok ? t.correctTag : `${t.wrongTag} · Answer: ${escapeHtml(rightTxt)}`}</span>
+              ${!ok ? `<button type="button" class="btn btn--sm btn--gold" onclick="jumpToParagraph(${q.para})">${t.jumpText}${q.para}</button>` : ``}
+            </div>
+          `;
+        }
+
+        var promptText = q.prompt[appState.lang] || q.prompt[`en`];
+        var inputHtml = ``;
+
+        if (q.type === `mc`) {
+          inputHtml = `<div class="mc-options">` + q.options.map(function(opt) {
+            var checked = userVal === opt.key ? `checked` : ``;
+            var disabled = isSubmitted ? `disabled` : ``;
+            return `
+              <label class="mc-option">
+                <input type="radio" name="${q.id}" value="${opt.key}" ${checked} ${disabled} onchange="onMcAnswerChange('${q.id}', '${opt.key}')">
+                <span><strong>${opt.key}.</strong> ${escapeHtml(opt.text)}</span>
+              </label>
+            `;
+          }).join(``) + `</div>`;
+        } else {
+          var dis = isSubmitted ? `disabled` : ``;
+          inputHtml = `
+            <div class="field-group">
+              <label for="blank-${q.id}" class="field-label">YOUR ANSWER</label>
+              <input id="blank-${q.id}" class="pixel-input" type="text" value="${escapeHtml(userVal)}" ${dis} placeholder="Type answer..." oninput="onBlankAnswerChange('${q.id}', this.value)">
+            </div>
+          `;
+        }
+
+        return `
+          <div class="q-card ${statusClass}">
+            <div class="q-header">
+              <span class="q-badge">${q.id.toUpperCase()} · ${q.type === `mc` ? `MC` : `BLANK`}</span>
+              <span class="field-label">¶${q.para}</span>
+            </div>
+            <div style="font-weight:600;">${escapeHtml(promptText)}</div>
+            ${inputHtml}
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+
+      // Append 2 Open Questions
+      var openHtml = OPEN_QUESTIONS.map(function(oq, idx) {
+        var val = idx === 0 ? open1Val : open2Val;
+        var dis = isSubmitted ? `disabled` : ``;
+        var promptTxt = oq.prompt[appState.lang] || oq.prompt[`en`];
+        return `
+          <div class="q-card">
+            <div class="q-header">
+              <span class="q-badge" style="background:var(--tertiary-container); color:var(--on-tertiary-container);">OPEN Q${idx + 1}</span>
+              <span class="field-label">TEACHER REVIEWED</span>
+            </div>
+            <label for="open-ta-${oq.id}" style="font-weight:600;">${escapeHtml(promptTxt)}</label>
+            <textarea id="open-ta-${oq.id}" class="pixel-textarea" ${dis} placeholder="Write your response..." oninput="onOpenAnswerChange('${oq.id}', this.value)">${escapeHtml(val)}</textarea>
+          </div>
+        `;
+      }).join(``);
+
+      container.innerHTML = html + openHtml;
+      updateQuizProgressNote();
+    }
+
+    function submitQuiz(autoExpired) {
+      var sid = (appState.draft.studentId || ``).trim();
+      if (!sid) {
+        setQuizMsg(`Please enter Student ID and unlock the quiz first. / 請先輸入學生編號並解鎖測驗。`, `error`);
+        return;
+      }
+      if (findSubmissionByStudent(sid)) {
+        setQuizMsg(`Only 1 submission is allowed per Student ID ("${sid}"). / 每個學生編號限提交一次。`, `error`);
+        return;
+      }
+
+      if (quizTimerInterval) {
+        clearInterval(quizTimerInterval);
+        quizTimerInterval = null;
+      }
+
+      var correctCount = 0;
+      var details = QUIZ_QUESTIONS.map(function(q) {
+        var raw = String(appState.draft.answers[q.id] || ``).trim();
+        var norm = raw.toLowerCase();
+        var isCorrect = false;
+        if (q.type === `mc`) {
+          isCorrect = raw === q.answer;
+        } else {
+          isCorrect = q.accepted.some(function(acc) { return norm === acc.toLowerCase(); });
+        }
+        if (isCorrect) correctCount += 1;
+        return {
+          id: q.id,
+          userAnswer: raw,
+          correct: isCorrect,
+          para: q.para
+        };
+      });
+
+      var totalSecsUsed = Math.max(1, 900 - (appState.draft.remainingSeconds || 0));
+      var mins = Math.floor(totalSecsUsed / 60);
+      var secs = totalSecsUsed % 60;
+      var scorePct = Math.round((correctCount / QUIZ_QUESTIONS.length) * 100);
+      var timeUsedText = `${mins} min ${secs} sec`;
+
+      var submission = {
+        studentId: sid,
+        date: nowStamp().slice(0, 10),
+        submittedAt: nowStamp(),
+        scorePct: scorePct,
+        correctCount: correctCount,
+        totalQuestions: QUIZ_QUESTIONS.length,
+        timeUsedSeconds: totalSecsUsed,
+        timeUsedText: timeUsedText,
+        answers: Object.assign({}, appState.draft.answers),
+        details: details,
+        open1: (appState.draft.open1 || ``).trim(),
+        open2: (appState.draft.open2 || ``).trim()
+      };
+
+      appState.submissions.push(submission);
+      renderQuiz();
+      if (vaultUnlocked) renderVault();
+      persistState();
+
+      var statusNote = autoExpired ? `Time's up! Auto-submitted. ` : ``;
+      setQuizMsg(`${statusNote}Submitted! Score: ${correctCount}/10 (${scorePct}%), Time: ${timeUsedText}. Wrong answers include Jump-to-Paragraph links below.`, `success`);
+
+      // Trigger Mascot '妙脆角' Celebratory Speech Modal
+      showMascotSubmissionCelebration(mins, secs, scorePct);
+    }
+
+    /* ============================================================
+       8. TEACHER RESULT DATA VAULT
+       ============================================================ */
+    function setVaultMsg(text, kind) {
+      var box = document.getElementById(`vault-inline-msg`);
+      if (!box) return;
+      box.className = `inline-msg is-visible inline-msg--${kind}`;
+      box.textContent = text;
+    }
+
+    async function unlockVault() {
+      if (!(await syncTime())) { setVaultMsg(NO_TIME_MSG, `error`); return; }
+      var pwEl = document.getElementById(`input-vault-pw`);
+      var pw = pwEl ? pwEl.value.trim() : ``;
+      if (hashText(pw) !== 2816560868) {
+        setVaultMsg(`Incorrect password. / 密碼錯誤。`, `error`);
+        return;
+      }
+      vaultUnlocked = true;
+      applyTranslations();
+      document.getElementById(`today-code`).textContent = `${todayCode()}（${nowStamp().slice(0, 10)}）`;
+      document.getElementById(`vault-gate-box`).style.display = `none`;
+      document.getElementById(`vault-content-box`).style.display = `block`;
+      document.getElementById(`btn-vault-lock`).style.display = `inline-flex`;
+      renderVault();
+    }
+
+    function lockVault() {
+      vaultUnlocked = false;
+      document.getElementById(`vault-gate-box`).style.display = `block`;
+      document.getElementById(`vault-content-box`).style.display = `none`;
+      document.getElementById(`btn-vault-lock`).style.display = `none`;
+      var pwEl = document.getElementById(`input-vault-pw`);
+      if (pwEl) pwEl.value = ``;
+      document.getElementById(`today-code`).textContent = ``;
+    }
+
+    function setVaultSort(key) {
+      if (vaultSortKey === key) {
+        vaultSortAsc = !vaultSortAsc;
+      } else {
+        vaultSortKey = key;
+        vaultSortAsc = key === `id` || key === `speed`;
+      }
+      renderVault();
+    }
+
+    function renderVault() {
+      var subs = appState.submissions.slice();
+      var count = subs.length;
+      var avgScore = count ? Math.round(subs.reduce(function(a, b) { return a + b.scorePct; }, 0) / count) : 0;
+      var avgSecs = count ? Math.round(subs.reduce(function(a, b) { return a + b.timeUsedSeconds; }, 0) / count) : 0;
+      var topScore = count ? Math.max.apply(null, subs.map(function(s) { return s.scorePct; })) : 0;
+
+      document.getElementById(`vkpi1-val`).textContent = String(count);
+      document.getElementById(`vkpi2-val`).textContent = `${avgScore}%`;
+      document.getElementById(`vkpi3-val`).textContent = `${Math.floor(avgSecs / 60)}m ${avgSecs % 60}s`;
+      document.getElementById(`vkpi4-val`).textContent = `${topScore}%`;
+
+      subs.sort(function(a, b) {
+        var cmp = 0;
+        if (vaultSortKey === `id`) {
+          cmp = String(a.studentId).localeCompare(String(b.studentId));
+        } else if (vaultSortKey === `score`) {
+          cmp = a.scorePct - b.scorePct;
+        } else {
+          cmp = a.timeUsedSeconds - b.timeUsedSeconds;
+        }
+        return vaultSortAsc ? cmp : -cmp;
+      });
+
+      var chartEl = document.getElementById(`vault-chart-bars`);
+      if (chartEl) {
+        if (!count) {
+          chartEl.innerHTML = `<div style="color:var(--on-surface-variant); font-size:0.875rem;">No student submissions yet. Once students submit the quiz, live score bars will appear here.</div>`;
+        } else {
+          chartEl.innerHTML = subs.map(function(s) {
+            return `
+              <div class="bar-row">
+                <strong>${escapeHtml(s.studentId)}</strong>
+                <div class="bar-track"><div class="bar-fill" style="width:${s.scorePct}%;"></div></div>
+                <span>${s.scorePct}%</span>
+              </div>
+            `;
+          }).join(``);
+        }
+      }
+
+      var tbody = document.getElementById(`vault-tbody`);
+      if (tbody) {
+        if (!count) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--on-surface-variant);">Empty Vault — Waiting for student quiz submissions.</td></tr>`;
+        } else {
+          tbody.innerHTML = subs.map(function(s) {
+            return `
+              <tr>
+                <td><strong>${escapeHtml(s.studentId)}</strong></td>
+                <td>${s.correctCount}/10 (${s.scorePct}%)</td>
+                <td>${s.timeUsedText}</td>
+                <td>${escapeHtml(s.submittedAt || s.date)}</td>
+                <td><button type="button" class="btn btn--sm" onclick="inspectStudentOpenQs('${escapeHtml(s.studentId)}')">View</button></td>
+              </tr>
+            `;
+          }).join(``);
+        }
+      }
+    }
+
+    function inspectStudentOpenQs(sid) {
+      var s = findSubmissionByStudent(sid);
+      if (!s) return;
+      activeSubmissionView = s;
+      var panel = document.getElementById(`open-q-inspector`);
+      var title = document.getElementById(`inspector-student-title`);
+      var body = document.getElementById(`inspector-open-body`);
+      if (title) title.textContent = `Open Responses — ${s.studentId} (${s.scorePct}%, ${s.timeUsedText})`;
+      if (body) {
+        body.innerHTML = `
+          <div><strong>Open Q1:</strong><div style="margin-top:4px; padding:6px; background:var(--surface-container-low); border:var(--border-medium);">${escapeHtml(s.open1 || `(No response)`)}</div></div>
+          <div><strong>Open Q2:</strong><div style="margin-top:4px; padding:6px; background:var(--surface-container-low); border:var(--border-medium);">${escapeHtml(s.open2 || `(No response)`)}</div></div>
+        `;
+      }
+      if (panel) panel.style.display = `block`;
+    }
+
+    function closeOpenQInspector() {
+      var panel = document.getElementById(`open-q-inspector`);
+      if (panel) panel.style.display = `none`;
+    }
+
+    function exportVaultCsv() {
+      var headers = [`Student_ID`, `Submitted_At`, `Score_Pct`, `Correct_Out_Of_10`, `Time_Used_Seconds`, `Time_Used_Text`, `Open_Q1`, `Open_Q2`];
+      for (var i = 1; i <= 10; i++) headers.push(`Q${i}`);
+
+      var rows = appState.submissions.map(function(s) {
+        var cols = [
+          s.studentId,
+          s.submittedAt || s.date,
+          s.scorePct,
+          s.correctCount,
+          s.timeUsedSeconds,
+          s.timeUsedText,
+          s.open1 || ``,
+          s.open2 || ``
+        ];
+        QUIZ_QUESTIONS.forEach(function(q) {
+          cols.push(s.answers[q.id] || ``);
+        });
+        return cols.map(function(val) {
+          return `"${String(val).replace(/"/g, `""`)}"`;
+        }).join(`,`);
+      });
+
+      var csvContent = `\uFEFF` + headers.join(`,`) + `\n` + rows.join(`\n`);
+      var fname = `cliff-village-results-${nowStamp().replace(` `, `_`).replace(/:/g, ``)}.csv`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: fname
+        });
+      } else {
+        var blob = new Blob([csvContent], { type: `text/csv;charset=utf-8;` });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement(`a`);
+        a.href = url;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function clearVaultData(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `⚠ Confirm Reset`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            var t = I18N[appState.lang] || I18N[`en`];
+            btn.textContent = t.clearVault;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      var t2 = I18N[appState.lang] || I18N[`en`];
+      btn.textContent = t2.clearVault;
+      appState.submissions = [];
+      draftOwner = null;
+      try { localStorage.removeItem(DRAFTS_KEY); } catch (err) {}
+      appState.draft = {
+        studentId: ``,
+        quizPassword: ``,
+        unlocked: false,
+        startedAtMs: null,
+        remainingSeconds: 900,
+        answers: {},
+        open1: ``,
+        open2: ``
+      };
+      document.getElementById(`input-student-id`).value = ``;
+      document.getElementById(`mascot-student-id`).value = ``;
+      document.getElementById(`input-quiz-pw`).value = ``;
+      closeOpenQInspector();
+      renderQuiz();
+      renderVault();
+      persistState();
+    }
+
+    /* ============================================================
+       9. FLOATING 3D PIXEL CAT MASCOT ('妙脆角') & POKÉBALL LOGIC
+       ============================================================ */
+    var catRotX = -10;
+    var catRotY = -18;
+    var catDragging = false;
+    var catStartX = 0;
+    var catStartY = 0;
+    var catMovedDist = 0;
+
+    function updateCatTransform() {
+      var cube = document.getElementById(`cat-3d-cube`);
+      if (cube) {
+        cube.style.transform = `rotateX(${catRotX}deg) rotateY(${catRotY}deg)`;
+      }
+    }
+
+    function initMascotInteractions() {
+      var vp = document.getElementById(`cat-3d-viewport`);
+      if (!vp) return;
+
+      vp.addEventListener(`pointerdown`, function(e) {
+        catDragging = true;
+        catStartX = e.clientX;
+        catStartY = e.clientY;
+        catMovedDist = 0;
+        vp.setPointerCapture(e.pointerId);
+      });
+
+      vp.addEventListener(`pointermove`, function(e) {
+        if (!catDragging) return;
+        var dx = e.clientX - catStartX;
+        var dy = e.clientY - catStartY;
+        catMovedDist += Math.hypot(dx, dy);
+        catRotY += dx * 1.1;
+        catRotX = Math.max(-55, Math.min(55, catRotX - dy * 0.8));
+        catStartX = e.clientX;
+        catStartY = e.clientY;
+        updateCatTransform();
+      });
+
+      vp.addEventListener(`pointerup`, function() {
+        if (!catDragging) return;
+        catDragging = false;
+        if (catMovedDist < 6) {
+          toggleDayNight();
+        }
+      });
+
+      vp.addEventListener(`keydown`, function(e) {
+        if (e.key === `Enter` || e.key === ` `) {
+          e.preventDefault();
+          toggleDayNight();
+        } else if (e.key === `ArrowLeft`) {
+          catRotY -= 30;
+          updateCatTransform();
+        } else if (e.key === `ArrowRight`) {
+          catRotY += 30;
+          updateCatTransform();
+        }
+      });
+    }
+
+    function spinCat360() {
+      if (appState.pokeballMode) releaseFromPokeball();
+      var startY = catRotY;
+      var step = 0;
+      var spinInt = setInterval(function() {
+        step += 1;
+        catRotY = startY + step * 30;
+        updateCatTransform();
+        if (step >= 12) clearInterval(spinInt);
+      }, 28);
+    }
+
+    function applyPokeballState() {
+      var vp = document.getElementById(`cat-3d-viewport`);
+      var ball = document.getElementById(`pokeball-wrap`);
+      var btn = document.getElementById(`btn-pokeball`);
+      var t = I18N[appState.lang] || I18N[`en`];
+      var hint = document.getElementById(`mascot-hint`);
+
+      if (appState.pokeballMode) {
+        if (vp) vp.classList.add(`is-hidden`);
+        if (ball) ball.classList.add(`is-active`);
+        if (btn) btn.textContent = `🐱 Summon`;
+        if (hint) hint.textContent = t.mascotHintBall;
+        startPokeballMinuteBounce();
+      } else {
+        if (vp) vp.classList.remove(`is-hidden`);
+        if (ball) ball.classList.remove(`is-active`);
+        if (btn) btn.textContent = `🔴 Ball`;
+        if (hint) hint.textContent = t.mascotHint;
+        stopPokeballMinuteBounce();
+      }
+      var dock = document.querySelector(`.mascot-dock`);
+      dock.classList.toggle(`is-ball`, appState.pokeballMode);
+      placeMascot();
+    }
+
+    function placeMascot() {
+      var dock = document.querySelector(`.mascot-dock`);
+      var pos = appState.mascotPos;
+      if (!pos) return;
+      var x = Math.max(8, Math.min(pos.x, document.documentElement.clientWidth - dock.offsetWidth - 8));
+      var y = Math.max(8, Math.min(pos.y, window.innerHeight - dock.offsetHeight - 8));
+      dock.style.left = `${x}px`;
+      dock.style.top = `${y}px`;
+      dock.style.right = `auto`;
+      dock.style.bottom = `auto`;
+    }
+
+    function initMascotDrag() {
+      var dock = document.querySelector(`.mascot-dock`);
+      [dock.querySelector(`.mascot-namebar`), document.getElementById(`pokeball-wrap`)].forEach(function(handle) {
+        var start = null;
+        var moved = false;
+        handle.addEventListener(`pointerdown`, function(e) {
+          var r = dock.getBoundingClientRect();
+          start = { x: e.clientX, y: e.clientY, left: r.left, top: r.top };
+          moved = false;
+          handle.setPointerCapture(e.pointerId);
+        });
+        handle.addEventListener(`pointermove`, function(e) {
+          if (!start) return;
+          var dx = e.clientX - start.x;
+          var dy = e.clientY - start.y;
+          if (!moved && Math.hypot(dx, dy) < 6) return;
+          moved = true;
+          appState.mascotPos = { x: start.left + dx, y: start.top + dy };
+          placeMascot();
+        });
+        function end() {
+          if (start && moved) persistState();
+          start = null;
+        }
+        handle.addEventListener(`pointerup`, end);
+        handle.addEventListener(`pointercancel`, end);
+        // 拖曳完放手時，不要當成點擊
+        handle.addEventListener(`click`, function(e) {
+          if (moved) { e.stopImmediatePropagation(); moved = false; }
+        }, true);
+      });
+      document.getElementById(`pokeball-wrap`).addEventListener(`keydown`, function(e) {
+        if (e.key === `Enter` || e.key === ` `) { e.preventDefault(); releaseFromPokeball(); }
+      });
+      document.getElementById(`pokeball-wrap`).addEventListener(`click`, releaseFromPokeball);
+      window.addEventListener(`resize`, placeMascot);
+    }
+
+    function storeInPokeball() {
+      appState.pokeballMode = !appState.pokeballMode;
+      if (appState.pokeballMode) closeMascotSpeech();
+      applyPokeballState();
+      if (appState.pokeballMode) {
+        triggerPokeballBounceOnce();
+      }
+      persistState();
+    }
+
+    function releaseFromPokeball() {
+      appState.pokeballMode = false;
+      applyPokeballState();
+      persistState();
+    }
+
+    function triggerPokeballBounceOnce() {
+      var ball = document.getElementById(`pokeball-wrap`);
+      if (!ball) return;
+      ball.classList.remove(`is-rolling`);
+      void ball.offsetWidth;
+      ball.classList.add(`is-rolling`);
+      setTimeout(function() { ball.classList.remove(`is-rolling`); }, 1500);
+    }
+
+    function startPokeballMinuteBounce() {
+      stopPokeballMinuteBounce();
+      // Rolls and bounces every 2 minutes (120,000 ms) while in Pokéball mode
+      pokeballRollInterval = setInterval(function() {
+        if (appState.pokeballMode) {
+          triggerPokeballBounceOnce();
+        }
+      }, 120000);
+    }
+
+    function stopPokeballMinuteBounce() {
+      if (pokeballRollInterval) {
+        clearInterval(pokeballRollInterval);
+        pokeballRollInterval = null;
+      }
+    }
+
+    function showMascotSubmissionCelebration(mins, secs, pct) {
+      if (!appState.pokeballMode) spinCat360();
+      var modal = document.getElementById(`mascot-speech-modal`);
+      var txt = document.getElementById(`mascot-speech-text`);
+      if (txt) {
+        if (appState.lang === `zh-HK`) {
+          txt.textContent = `您已成功提交了！（用時 ${mins} 分 ${secs} 秒，答對 ${pct}%!）`;
+        } else if (appState.lang === `zh-CN`) {
+          txt.textContent = `您已成功提交了！（用时 ${mins} 分 ${secs} 秒，答对 ${pct}%!）`;
+        } else {
+          txt.textContent = `You have successfully submitted! (Time used: ${mins} min ${secs} sec, Correct: ${pct}%!) · 您已成功提交了！（用時 ${mins} 分 ${secs} 秒，答對 ${pct}%!）`;
+        }
+      }
+      if (modal) modal.classList.add(`is-visible`);
+      placeMascot();
+    }
+
+    function closeMascotSpeech() {
+      var modal = document.getElementById(`mascot-speech-modal`);
+      if (modal) modal.classList.remove(`is-visible`);
+    }
+
+    /* ============================================================
+       10. INITIALIZATION
+       ============================================================ */
+    async function initApp() {
+      await loadPersistedState();
+
+      // Restore UI controls from persisted state
+      var voiceSel = document.getElementById(`tts-voice-select`);
+      if (voiceSel) voiceSel.value = appState.voiceRegion || `en-US`;
+      var speedSlider = document.getElementById(`tts-speed-slider`);
+      if (speedSlider) speedSlider.value = String(appState.ttsSpeed || 1.0);
+      var speedBadge = document.getElementById(`tts-speed-val`);
+      if (speedBadge) speedBadge.textContent = `${(appState.ttsSpeed || 1.0).toFixed(2)}x`;
+
+      var sidEl = document.getElementById(`input-student-id`);
+      if (sidEl && appState.draft.studentId) sidEl.value = appState.draft.studentId;
+      var pwEl = document.getElementById(`input-quiz-pw`);
+      if (pwEl && appState.draft.quizPassword) pwEl.value = appState.draft.quizPassword;
+
+      applyNightModeVisuals();
+      renderArticle();
+      selectRpgChapter(appState.rpgChapter || 0);
+      applyTranslations();
+      applyPokeballState();
+      initMascotInteractions();
+      initMascotDrag();
+      window.addEventListener(`pagehide`, saveDraft);
+      syncTime();
+      document.addEventListener(`visibilitychange`, function() { if (!document.hidden) syncTime(); });
+      document.getElementById(`mascot-student-id`).value = (appState.draft.studentId || ``).replace(/[^0-9]/g, ``);
+
+      if (appState.draft.unlocked && !findSubmissionByStudent(appState.draft.studentId)) {
+        startQuizTimer();
+      }
+      renderQuiz();
+
+      if (`speechSynthesis` in window) {
+        window.speechSynthesis.getVoices();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
